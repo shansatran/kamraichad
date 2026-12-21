@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชุดบัญชี-ภาษีแม่ค้าออนไลน์ ปีภาษี 2569 | ไฟล์ Excel และ Google Sheets</title>
+<meta name="description" content="ไฟล์ Excel / Google Sheets สำหรับคนขายของออนไลน์: รู้กำไรจริง เทียบภาษีแบบหักเหมา 60% กับหักตามจริง ประมาณการ ภ.ง.ด.94 และ ภ.ง.ด.90 และเตือนก่อนถึงเกณฑ์จด VAT">
+<link rel="canonical" href="https://shansatran.github.io/kamraichad/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shansatran.github.io/kamraichad/">
+<meta property="og:title" content="ชุดบัญชี-ภาษีแม่ค้าออนไลน์ ปีภาษี 2569 | กำไรชัด">
+<meta property="og:description" content="ไฟล์ Excel / Google Sheets: รู้กำไรจริง เทียบภาษีหักเหมา 60% กับหักตามจริง และเตือนก่อนถึงเกณฑ์จด VAT ลองคิดภาษีของร้านคุณฟรี">
+<meta property="og:image" content="https://shansatran.github.io/kamraichad/img/dashboard.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBFCFA;
+    --ink: #17333D;
+    --teal: #1F4E5F;
+    --cell: #FFF6CC;
+    --cell-edge: #E3CC6B;
+    --grid: #C9D3D8;
+    --soft: #E8F1F3;
+    --good: #1B7F4B;
+    --bad: #B5362A;
+    --muted: #5C6B73;
+    --display: "Bai Jamjuree", "Sarabun", sans-serif;
+    --body: "Sarabun", "Tahoma", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.7; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--teal); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #E08E0B; outline-offset: 2px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.25; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 600; }
+  h3 { font-size: 1.15rem; font-weight: 600; }
+  p { margin: 0; max-width: 62ch; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* แถบบนสุด */
+  .topbar { border-bottom: 1px solid var(--grid); background: #fff; }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { font-family: var(--display); font-weight: 600; font-size: 1rem; }
+  .btn { display: inline-block; font-family: var(--display); font-weight: 600; text-decoration: none; border-radius: 4px; padding: 12px 22px; border: 2px solid var(--teal); cursor: pointer; font-size: 1rem; line-height: 1.3; }
+  .btn-solid { background: var(--teal); color: #fff; }
+  .btn-solid:hover { background: #17333D; border-color: #17333D; }
+  .btn-line { background: #fff; color: var(--teal); }
+  .btn-line:hover { background: var(--soft); }
+  .btn-small { padding: 8px 14px; font-size: 0.9rem; }
+
+  /* ส่วนเปิด: ตารางคิดภาษีที่ลองได้จริง */
+  .hero { padding: 56px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+  .hero p.lead { font-size: 1.2rem; margin-top: 20px; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero .fine { font-size: 0.92rem; color: var(--muted); margin-top: 14px; }
+
+  .sheet { background: #fff; border: 1px solid var(--grid); box-shadow: 6px 6px 0 var(--soft); }
+  .sheet-title { background: var(--teal); color: #fff; font-family: var(--display); font-weight: 600; padding: 10px 14px; font-size: 1rem; }
+  .sheet table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .sheet td, .sheet th { border: 1px solid var(--grid); padding: 8px 12px; text-align: right; }
+  .sheet td:first-child, .sheet th:first-child { text-align: left; }
+  .sheet th { background: var(--soft); font-family: var(--display); font-weight: 600; font-size: 0.95rem; }
+  .sheet tr.strong td { font-weight: 700; background: var(--soft); }
+  .sheet td.input { background: var(--cell); padding: 0; }
+  .sheet td.input input { width: 100%; border: 0; background: transparent; font: inherit; font-weight: 700; color: var(--ink); text-align: right; padding: 8px 12px; font-variant-numeric: tabular-nums; }
+  .sheet label { cursor: pointer; }
+  .verdict { padding: 14px; font-family: var(--display); font-weight: 600; color: #fff; background: var(--good); font-size: 1.05rem; }
+  .verdict small { display: block; font-family: var(--body); font-weight: 400; font-size: 0.95rem; opacity: 0.95; }
+  .vat { padding: 10px 14px; font-size: 0.95rem; border-top: 1px solid var(--grid); }
+  .vat.warn { background: #FCEBD0; }
+  .vat.over { background: #F7D9D5; color: #7A1F17; font-weight: 700; }
+  .sheet-note { font-size: 0.85rem; color: var(--muted); padding: 8px 14px 12px; }
+
+  /* แถบชีตแบบ Excel */
+  .tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 2px solid var(--teal); margin-top: 28px; }
+  .tabs button { font-family: var(--display); font-weight: 500; font-size: 0.95rem; background: var(--soft); color: var(--ink); border: 1px solid var(--grid); border-bottom: 0; border-radius: 4px 4px 0 0; padding: 9px 16px; cursor: pointer; white-space: nowrap; }
+  .tabs button[aria-selected="true"] { background: var(--teal); color: #fff; border-color: var(--teal); font-weight: 600; }
+  .viewer { border: 1px solid var(--grid); border-top: 0; background: #fff; padding: 16px; }
+  .viewer figure { margin: 0; }
+  .viewer figcaption { font-size: 1rem; margin-bottom: 14px; max-width: 70ch; }
+  .viewer .shot { max-height: 640px; overflow: auto; border: 1px solid var(--soft); }
+
+  section { padding: 72px 0; }
+  section.tint { background: #fff; border-top: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
+  .intro { margin-top: 14px; font-size: 1.1rem; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 32px; border: 1px solid var(--grid); background: #fff; }
+  .facts > div { padding: 22px; border-right: 1px solid var(--grid); }
+  .facts > div:last-child { border-right: 0; }
+  .facts h3 { margin-bottom: 8px; }
+  .facts p { font-size: 1rem; }
+  .facts .src { font-size: 0.85rem; margin-top: 10px; color: var(--muted); }
+
+  .gets { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .gets li { padding: 14px 0; border-bottom: 1px solid var(--grid); }
+  .gets b { font-family: var(--display); font-weight: 600; display: block; }
+
+  .plans { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 32px; align-items: stretch; }
+  .plan { background: #fff; border: 1px solid var(--grid); padding: 24px; display: flex; flex-direction: column; }
+  .plan.main { border: 2px solid var(--teal); box-shadow: 6px 6px 0 var(--cell); }
+  .plan .price { font-family: var(--display); font-weight: 700; font-size: 2.2rem; margin: 6px 0 2px; }
+  .plan .price span { font-size: 1rem; font-weight: 500; }
+  .plan ul { padding-left: 20px; margin: 14px 0 22px; font-size: 1rem; flex: 1; }
+  .plan li { margin-bottom: 6px; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .steps li { counter-increment: s; border-top: 3px solid var(--teal); padding-top: 14px; }
+  .steps li::before { content: counter(s); font-family: var(--display); font-weight: 700; font-size: 1.6rem; display: block; color: var(--teal); }
+
+  details { border-bottom: 1px solid var(--grid); padding: 16px 0; }
+  details summary { font-family: var(--display); font-weight: 600; cursor: pointer; font-size: 1.08rem; }
+  details p { margin-top: 10px; }
+  .faq { margin-top: 24px; max-width: 760px; }
+
+  footer { padding: 40px 0 56px; font-size: 0.92rem; color: var(--muted); }
+  footer p { max-width: 80ch; margin-bottom: 10px; }
+
+  @media (max-width: 860px) {
+    body { font-size: 17px; }
+    .hero { padding-top: 36px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .facts { grid-template-columns: 1fr; }
+    .facts > div { border-right: 0; border-bottom: 1px solid var(--grid); }
+    .facts > div:last-child { border-bottom: 0; }
+    .gets { grid-template-columns: 1fr; }
+    .plans { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 52px 0; }
+    .sheet td, .sheet th { padding: 7px 8px; font-size: 0.92rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ตั้งค่าร้าน: แก้ 4 บรรทัดนี้ก่อนเผยแพร่ ================= -->
+<script>
+  const SHOP = {
+    name: "กำไรชัด",                         // ชื่อร้าน
+    lineUrl: "https://lin.ee/XXXXXXX",       // ลิงก์เพิ่มเพื่อน LINE OA ของร้าน
+    priceKit: 390,                           // ราคาชุดเต็ม (บาท)
+    priceDone: 1290                          // ราคาชุดเต็ม + สรุปยอดให้ (บาท)
+  };
+</script>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand" data-shop-name>ชื่อร้านของคุณ</div>
+    <a class="btn btn-solid btn-small" data-line href="#buy">สั่งซื้อทาง LINE</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>ขายได้ 2 ล้าน เสียภาษี 63,500 หรือ 10,000 บาท ต่างกันที่วิธีหักค่าใช้จ่าย</h1>
+        <p class="lead">คนขายของออนไลน์เลือกได้ว่าจะหักค่าใช้จ่ายแบบเหมา 60% หรือหักตามจริง ร้านที่กำไรบางมักเสียภาษีเกินเพราะเลือกผิด ลองใส่ตัวเลขร้านคุณในตารางนี้ดู</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#buy">ดูชุดเต็ม <span data-price-kit>390</span> บาท</a>
+          <a class="btn btn-line" data-line href="#buy">รับไฟล์คิดภาษีฟรีทาง LINE</a>
+        </div>
+        <p class="fine">ไฟล์ Excel และ Google Sheets จ่ายครั้งเดียว ไม่มีรายเดือน ตัวเลขตัวอย่างในตารางมาจากตัวอย่างการคำนวณของกรมสรรพากร</p>
+      </div>
+
+      <div class="sheet" aria-label="ตารางลองคิดภาษี">
+        <div class="sheet-title">ลองคิดภาษีของร้านคุณ (ปีภาษี 2569)</div>
+        <table>
+          <tr><td><label for="sales">ยอดขายทั้งปี (ยอดขายเต็ม)</label></td><td class="input" colspan="2"><input id="sales" inputmode="numeric" value="2,000,000" aria-describedby="calc-note"></td></tr>
+          <tr><td><label for="exp">รายจ่ายจริงที่มีเอกสาร</label></td><td class="input" colspan="2"><input id="exp" inputmode="numeric" value="1,800,000"></td></tr>
+          <tr><th>รายการ</th><th>หักเหมา 60%</th><th>หักตามจริง</th></tr>
+          <tr><td>หักค่าใช้จ่าย</td><td class="num" id="f-exp"></td><td class="num" id="a-exp"></td></tr>
+          <tr><td>เงินได้สุทธิ (หลังลดหย่อนส่วนตัว 60,000)</td><td class="num" id="f-net"></td><td class="num" id="a-net"></td></tr>
+          <tr><td>ภาษีแบบอัตราก้าวหน้า</td><td class="num" id="f-m1"></td><td class="num" id="a-m1"></td></tr>
+          <tr><td>ภาษีแบบ 0.5% ของยอดขาย</td><td class="num" id="f-m2"></td><td class="num" id="a-m2"></td></tr>
+          <tr class="strong"><td>ภาษีที่ต้องเสียทั้งปี</td><td class="num" id="f-tax"></td><td class="num" id="a-tax"></td></tr>
+        </table>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+        <div class="vat" id="vat" aria-live="polite"></div>
+        <div class="sheet-note" id="calc-note">ประมาณการสำหรับผู้มีรายได้จากการขายสินค้าอย่างเดียว ยังไม่รวมค่าลดหย่อนอื่น วิธีหักเหมาใช้ได้กับการซื้อมาขายไปและกิจการที่กฎหมายระบุ</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>สามเรื่องที่ทำให้คนขายออนไลน์เสียภาษีผิด</h2>
+    <div class="facts">
+      <div>
+        <h3>แพลตฟอร์มส่งข้อมูลรายได้ผู้ขายให้สรรพากรแล้ว</h3>
+        <p>แพลตฟอร์มที่จดทะเบียนในไทยและมีรายได้เกิน 1,000 ล้านบาทต่อปี ต้องส่งข้อมูลรายรับที่ได้จากผู้ขายให้กรมสรรพากร ตั้งแต่รอบบัญชีปี 2567</p>
+        <p class="src">ที่มา: <a href="https://efiling.rd.go.th/rd-cms/platform" rel="noopener">กรมสรรพากร: อิเล็กทรอนิกส์แพลตฟอร์มนำส่งบัญชีพิเศษ</a></p>
+      </div>
+      <div>
+        <h3>รายได้คือยอดขายเต็ม ไม่ใช่ยอดเงินที่โอนเข้า</h3>
+        <p>เงินที่แพลตฟอร์มโอนเข้าบัญชีถูกหักค่าธรรมเนียมไปแล้ว ใช้เป็นรายได้ยื่นภาษีตรง ๆ ไม่ได้ ค่าธรรมเนียมต้องแยกเป็นค่าใช้จ่าย</p>
+        <p class="src">ที่มา: <a href="https://seller.shopee.co.th/edu/article/11063" rel="noopener">ศูนย์เรียนรู้ผู้ขาย Shopee: ความรู้เบื้องต้นเกี่ยวกับภาษี</a></p>
+      </div>
+      <div>
+        <h3>ยอดขายเกิน 1.8 ล้านต่อปี ต้องจด VAT ใน 30 วัน</h3>
+        <p>นับจากยอดขาย ไม่ได้นับจากกำไร ร้านที่ไม่ได้ดูยอดสะสมมักรู้ตัวหลังเกินไปแล้วหลายเดือน</p>
+        <p class="src">ที่มา: <a href="https://www.rd.go.th/26218.html" rel="noopener">กรมสรรพากร: ภาษีมูลค่าเพิ่ม</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="inside">
+  <div class="wrap">
+    <h2>ในไฟล์มีอะไรบ้าง</h2>
+    <p class="intro">คุณจดรายรับ-รายจ่ายในชีตเดียว ที่เหลือไฟล์คำนวณให้ ภาพด้านล่างคือหน้าจอจริงของไฟล์ที่ใส่ข้อมูลตัวอย่างไว้ กดแถบชีตเพื่อดูแต่ละหน้า</p>
+    <div class="tabs" role="tablist" aria-label="ชีตในไฟล์">
+      <button role="tab" aria-selected="true" data-img="dashboard" data-cap="Dashboard: ยอดขาย รายจ่าย กำไร ภาษีที่คาดว่าต้องเสีย และสถานะ VAT ในหน้าเดียว พร้อมรายการที่ต้องแก้">Dashboard</button>
+      <button role="tab" aria-selected="false" data-img="tax" data-cap="ภาษี: เทียบหักเหมา 60% กับหักตามจริง บอกวิธีที่เสียภาษีน้อยกว่า ประมาณการ ภ.ง.ด.94 ครึ่งปี และเรดาร์ VAT รองรับคนที่มีเงินเดือนประจำด้วย">ภาษี</button>
+      <button role="tab" aria-selected="false" data-img="reconcile" data-cap="กระทบยอด: ใส่ยอดที่แพลตฟอร์มโอนเข้าจริง ไฟล์จะเทียบกับยอดที่ควรได้หลังหักค่าธรรมเนียม ค่าส่ง และค่าโฆษณา แล้วบอกเดือนที่ไม่ตรง">กระทบยอด</button>
+      <button role="tab" aria-selected="false" data-img="summary" data-cap="สรุปรายเดือน: ยอดขายแยกช่องทาง รายจ่ายแยกหมวด กำไร และยอดขายสะสมของทุกเดือน">สรุปรายเดือน</button>
+      <button role="tab" aria-selected="false" data-img="price" data-cap="ราคาขาย: ใส่ต้นทุนและราคา ไฟล์หักค่าธรรมเนียมตามช่องทาง แล้วบอกกำไรต่อชิ้น ราคาคุ้มทุน และราคาที่ได้กำไรตามเป้า">ราคาขาย</button>
+      <button role="tab" aria-selected="false" data-img="calendar" data-cap="ปฏิทินภาษี: วันยื่น ภ.ง.ด.94 และ ภ.ง.ด.90 ของปีที่ตั้งค่าไว้ พร้อมจำนวนวันที่เหลือ">ปฏิทินภาษี</button>
+    </div>
+    <div class="viewer" role="tabpanel">
+      <figure>
+        <figcaption id="cap"></figcaption>
+        <div class="shot"><img id="shot" src="img/dashboard.png" alt="ภาพหน้าจอชีต Dashboard ของไฟล์" width="1600" height="1029"></div>
+      </figure>
+    </div>
+
+    <ul class="gets">
+      <li><b>ไฟล์พร้อมใช้ (ว่าง)</b>ไฟล์ .xlsx 9 ชีต เปิดได้ใน Excel 2010 ขึ้นไป และอัปโหลดใช้ใน Google Sheets ได้</li>
+      <li><b>ไฟล์ตัวอย่าง</b>ไฟล์เดียวกันที่ใส่ข้อมูลร้านสมมติทั้งปี ไว้ดูวิธีจดและผลลัพธ์</li>
+      <li><b>จดได้ 2,000 รายการ</b>จดเป็นยอดรายวัน หรือยอดรวมรายเดือนต่อช่องทางก็ได้ ตั้งชื่อช่องทางและหมวดรายจ่ายเองได้</li>
+      <li><b>ค่าคงที่ทางภาษีแก้ได้</b>อัตราและเกณฑ์อยู่ในชีตตั้งค่า พร้อมที่มา ถ้ากฎหมายเปลี่ยนแก้เองได้ทันที</li>
+    </ul>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <h2>เลือกแบบที่เหมาะกับคุณ</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>ไฟล์คิดภาษี ฉบับแจกฟรี</h3>
+        <div class="price">0 <span>บาท</span></div>
+        <ul>
+          <li>ชีตเดียว กรอก 4 ช่อง</li>
+          <li>เทียบหักเหมา 60% กับหักตามจริง</li>
+          <li>บอกสถานะเกณฑ์ VAT</li>
+        </ul>
+        <a class="btn btn-line" data-line href="#">เพิ่มเพื่อน LINE เพื่อรับไฟล์</a>
+      </div>
+      <div class="plan main">
+        <h3>ชุดบัญชี-ภาษีแม่ค้าออนไลน์ 2569</h3>
+        <div class="price"><span data-price-kit>390</span> <span>บาท จ่ายครั้งเดียว</span></div>
+        <ul>
+          <li>ไฟล์พร้อมใช้ + ไฟล์ตัวอย่าง</li>
+          <li>Dashboard สรุปรายเดือน กระทบยอด ภาษี ราคาขาย ปฏิทินภาษี</li>
+          <li>ใช้ได้ทั้ง Excel และ Google Sheets</li>
+        </ul>
+        <a class="btn btn-solid" data-line href="#">สั่งซื้อทาง LINE</a>
+      </div>
+      <div class="plan">
+        <h3>ชุดเต็ม + สรุปยอดทั้งปีให้</h3>
+        <div class="price"><span data-price-done>1,290</span> <span>บาท</span></div>
+        <ul>
+          <li>ทุกอย่างในชุดเต็ม</li>
+          <li>ส่งไฟล์รายงานยอดขายจากแพลตฟอร์มมา เรากรอกลงไฟล์ให้ครบทั้งปี</li>
+          <li>ได้ไฟล์คืนภายใน 3 วันทำการ</li>
+        </ul>
+        <a class="btn btn-line" data-line href="#">สอบถามทาง LINE</a>
+      </div>
+    </div>
+
+    <h2 style="margin-top:64px">ขั้นตอนสั่งซื้อ</h2>
+    <ol class="steps">
+      <li><h3>เพิ่มเพื่อน LINE ของร้าน</h3><p>กดปุ่มสั่งซื้อ แล้วพิมพ์ว่าต้องการชุดไหน</p></li>
+      <li><h3>โอนเงินผ่านพร้อมเพย์</h3><p>ร้านส่ง QR ให้ในแชต โอนแล้วส่งสลิปกลับมา</p></li>
+      <li><h3>รับไฟล์ทางแชต</h3><p>ร้านส่งลิงก์ดาวน์โหลดไฟล์ให้หลังตรวจสลิป</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2>คำถามที่ถามบ่อย</h2>
+    <div class="faq">
+      <details><summary>ใช้กับ Google Sheets และมือถือได้ไหม</summary><p>ได้ อัปโหลดไฟล์ .xlsx ขึ้น Google Drive แล้วเปิดด้วย Google Sheets สูตรทั้งหมดเป็นสูตรพื้นฐานที่ใช้ได้ทั้งสองโปรแกรม บนมือถือจดรายการในแอป Google Sheets ได้ แต่ดูกราฟบนคอมจะสะดวกกว่า</p></details>
+      <details><summary>ไม่เก่ง Excel ใช้ได้ไหม</summary><p>ได้ กรอกเฉพาะช่องสีเหลือง มีตัวเลือกให้กดเลือกช่องทางและหมวดรายจ่าย ชีตสรุปถูกล็อกไว้กันสูตรเสีย และคอลัมน์ "ตรวจ" จะบอกถ้าบรรทัดไหนกรอกไม่ครบ</p></details>
+      <details><summary>ไฟล์นี้ใช้ยื่นภาษีแทนได้เลยไหม</summary><p>ไม่ได้ ไฟล์นี้ช่วยรวมตัวเลขและประมาณการภาษีเพื่อวางแผน คุณยังต้องยื่นแบบเองผ่านระบบของกรมสรรพากร และควรตรวจตัวเลขกับกรมสรรพากรหรือผู้ทำบัญชีก่อนยื่นจริง</p></details>
+      <details><summary>ผลิตสินค้าเอง หรือมีรายได้หลายประเภท ใช้ได้ไหม</summary><p>ใช้จดรายรับ-รายจ่ายและดูกำไรได้เหมือนกัน ส่วนการคิดภาษีรองรับรายได้จากการขายสินค้ากับเงินเดือน ถ้ากิจการของคุณหักเหมาไม่ได้ ให้ตั้งค่าเป็น "ไม่ใช่" ไฟล์จะคิดเฉพาะวิธีหักตามจริง รายได้ประเภทอื่นไฟล์ยังไม่รองรับ</p></details>
+      <details><summary>ปีหน้าต้องซื้อใหม่ไหม</summary><p>ไม่ต้อง เปลี่ยนปีภาษีในชีตตั้งค่าแล้วใช้ไฟล์ว่างชุดใหม่ได้ อัตราภาษีและเกณฑ์ต่าง ๆ แก้เองได้ในชีตเดียวกัน</p></details>
+      <details><summary>ซื้อแล้วขอคืนเงินได้ไหม</summary><p>ไฟล์ดิจิทัลส่งแล้วคืนไม่ได้ แต่ถ้าเปิดไฟล์ไม่ได้หรือสูตรผิด แจ้งทาง LINE ร้านจะแก้ไขให้หรือคืนเงิน</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>ไฟล์นี้เป็นเครื่องมือประมาณการเพื่อวางแผน ไม่ใช่คำแนะนำทางภาษีหรือบัญชีเฉพาะบุคคล อัตราและเกณฑ์อ้างอิงเอกสารกรมสรรพากรสำหรับปีภาษี 2569 ก่อนยื่นแบบจริงให้ตรวจสอบกับกรมสรรพากร (rd.go.th โทร 1161) หรือผู้ทำบัญชีของคุณ</p>
+    <p>Shopee, Lazada, TikTok Shop และ LINE เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย ร้านนี้ไม่มีส่วนเกี่ยวข้องกับแพลตฟอร์มดังกล่าวหรือกรมสรรพากร</p>
+    <p>© <span data-shop-name>ชื่อร้านของคุณ</span></p>
+  </div>
+</footer>
+
+<script>
+  // ----- ใส่ค่าร้านลงหน้าเว็บ -----
+  const fmt = n => Math.round(n).toLocaleString("en-US");
+  document.querySelectorAll("[data-shop-name]").forEach(e => e.textContent = SHOP.name);
+  const lineReady = !SHOP.lineUrl.includes("XXXXXXX");
+  document.querySelectorAll("[data-line]").forEach(e => { e.href = lineReady ? SHOP.lineUrl : "#buy"; e.rel = "noopener"; });
+  if (!lineReady) document.querySelectorAll(".plan [data-line]").forEach(e => { e.textContent = "เปิดรับสั่งซื้อเร็ว ๆ นี้"; e.removeAttribute("href"); e.setAttribute("aria-disabled", "true"); e.style.opacity = ".55"; e.style.cursor = "default"; });
+  document.querySelectorAll("[data-price-kit]").forEach(e => e.textContent = fmt(SHOP.priceKit));
+  document.querySelectorAll("[data-price-done]").forEach(e => e.textContent = fmt(SHOP.priceDone));
+
+  // ----- ตารางคิดภาษี (กฎเดียวกับในไฟล์ ปีภาษี 2569) -----
+  const BRACKETS = [[0, 0], [150000, .05], [300000, .10], [500000, .15], [750000, .20], [1000000, .25], [2000000, .30], [5000000, .35]];
+  function progressive(net) {
+    let tax = 0;
+    for (let i = 1; i < BRACKETS.length; i++) {
+      const lo = BRACKETS[i][0], hi = i + 1 < BRACKETS.length ? BRACKETS[i + 1][0] : Infinity;
+      if (net > lo) tax += (Math.min(net, hi) - lo) * BRACKETS[i][1];
+    }
+    return tax;
+  }
+  const num = el => Number(String(el.value).replace(/[^\d.]/g, "")) || 0;
+  const $ = id => document.getElementById(id);
+  function calc() {
+    const sales = num($("sales")), exp = num($("exp"));
+    const m2 = sales >= 120000 ? sales * 0.005 : 0;
+    const side = e => {
+      const net = Math.max(0, sales - e - 60000), m1 = progressive(net);
+      return { e, net, m1, tax: m2 > 5000 ? Math.max(m1, m2) : m1 };
+    };
+    const f = side(sales * 0.6), a = side(Math.min(exp, sales));
+    for (const [k, v] of [["f", f], ["a", a]]) {
+      $(k + "-exp").textContent = fmt(v.e); $(k + "-net").textContent = fmt(v.net);
+      $(k + "-m1").textContent = fmt(v.m1); $(k + "-m2").textContent = fmt(m2); $(k + "-tax").textContent = fmt(v.tax);
+    }
+    const v = $("verdict");
+    if (!sales) { v.textContent = "ใส่ยอดขายทั้งปีในช่องสีเหลือง"; }
+    else if (f.tax === a.tax) { v.innerHTML = "สองวิธีเสียภาษีเท่ากัน <small>หักเหมาสะดวกกว่าเพราะไม่ต้องใช้เอกสาร</small>"; }
+    else {
+      const better = f.tax < a.tax ? "หักเหมา 60%" : "หักตามจริง";
+      v.innerHTML = "เลือก" + better + " ประหยัดได้ " + fmt(Math.abs(f.tax - a.tax)) + " บาท" +
+        "<small>ร้านนี้มีกำไรจริงประมาณ " + fmt(Math.max(0, sales - exp)) + " บาท</small>";
+    }
+    const vat = $("vat"), pct = sales / 1800000;
+    vat.className = "vat" + (pct > 1 ? " over" : pct >= 0.7 ? " warn" : "");
+    vat.textContent = pct > 1 ? "ยอดขายเกิน 1.8 ล้านบาทแล้ว ต้องยื่นจด VAT ภายใน 30 วันนับจากวันที่เกิน"
+      : pct >= 0.7 ? "ยอดขายถึง " + Math.round(pct * 100) + "% ของเกณฑ์จด VAT แล้ว ควรเตรียมตัว"
+      : "ยอดขายอยู่ที่ " + Math.round(pct * 100) + "% ของเกณฑ์จด VAT (1.8 ล้านบาทต่อปี)";
+  }
+  ["sales", "exp"].forEach(id => {
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("blur", e => { const n = num(e.target); e.target.value = n ? fmt(n) : ""; });
+  });
+  calc();
+
+  // ----- ตัวดูภาพหน้าจอแบบแถบชีต -----
+  const tabs = document.querySelectorAll(".tabs button");
+  function show(b) {
+    tabs.forEach(t => t.setAttribute("aria-selected", t === b ? "true" : "false"));
+    $("shot").src = "img/" + b.dataset.img + ".png";
+    $("shot").alt = "ภาพหน้าจอชีต " + b.textContent + " ของไฟล์";
+    $("shot").removeAttribute("width"); $("shot").removeAttribute("height");
+    $("cap").textContent = b.dataset.cap;
+  }
+  tabs.forEach(b => b.addEventListener("click", () => show(b)));
+  show(tabs[0]);
+</script>
+</body>
+</html>
