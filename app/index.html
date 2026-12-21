@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>กำไรชัด | บัญชีร้านออนไลน์ รุ่นทดลอง 3 เดือน</title>
-<meta name="description" content="แอปจดยอดขายและรายจ่ายร้านออนไลน์ รู้กำไรจริงรายเดือน ใช้ฟรี 3 เดือน ข้อมูลเก็บในเครื่องของคุณ">
+<title>กำไรชัด | บัญชีและภาษีร้านออนไลน์</title>
+<meta name="description" content="แอปจดยอดขายและรายจ่ายร้านออนไลน์ รู้กำไรจริงรายเดือน ทดลองใช้ฟรี 3 เดือน ชุดเต็มคิดภาษีทั้งปีให้ ข้อมูลเก็บในเครื่องของคุณ">
 <meta name="theme-color" content="#1F4E5F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="กำไรชัด">
@@ -31,15 +31,19 @@
   h2 { font-size:1.2rem; font-weight:600; }
   h3 { font-size:1.05rem; font-weight:600; }
   p { margin:8px 0 0; }
+  ul.plain { margin:8px 0 0; padding-left:20px; }
   .num { font-variant-numeric:tabular-nums; }
   .muted { color:var(--muted); font-size:.92rem; }
 
   .app { max-width:560px; margin:0 auto; min-height:100vh; padding-bottom:150px; }
   .top { position:sticky; top:0; z-index:5; background:var(--teal); color:#fff; padding:12px 16px 10px; }
-  .top .shop { font-family:var(--display); font-weight:600; font-size:1.05rem; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
-  .top .shop span:last-child { font-family:var(--body); font-weight:400; font-size:.85rem; opacity:.85; white-space:nowrap; }
-  .months { display:flex; gap:6px; margin-top:10px; }
-  .months button { flex:1; border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff; border-radius:4px; padding:7px 4px; font-family:var(--display); font-weight:500; font-size:.95rem; }
+  .top .shop { font-family:var(--display); font-weight:600; font-size:1.05rem; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .top .shop > span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .top .mode { font-family:var(--body); font-weight:400; font-size:.85rem; opacity:.9; white-space:nowrap; display:flex; align-items:center; gap:6px; }
+  .top select { background:var(--teal); color:#fff; border:1px solid rgba(255,255,255,.55); border-radius:4px; padding:3px 6px; font-size:.9rem; }
+  .months { display:flex; gap:6px; margin-top:10px; overflow-x:auto; scrollbar-width:none; }
+  .months::-webkit-scrollbar { display:none; }
+  .months button { flex:1 0 auto; min-width:58px; border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff; border-radius:4px; padding:7px 8px; font-family:var(--display); font-weight:500; font-size:.95rem; white-space:nowrap; }
   .months button[aria-pressed="true"] { background:#fff; color:var(--teal); font-weight:700; border-color:#fff; }
   main { padding:18px 16px 0; }
   .hint { margin:6px 0 16px; color:var(--muted); font-size:.95rem; }
@@ -47,24 +51,29 @@
   .card { background:#fff; border:1px solid var(--grid); padding:14px; margin-bottom:14px; }
   .card h3 { margin-bottom:10px; }
   label.f { display:block; font-size:.9rem; color:var(--muted); }
+  label.f small { display:block; font-size:.8rem; }
   .cellin { display:block; width:100%; margin-top:3px; background:var(--cell); border:1px solid var(--cell-edge); border-radius:0; padding:10px 10px; font-size:1.15rem; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; appearance:textfield; -moz-appearance:textfield; }
   .cellin::-webkit-outer-spin-button, .cellin::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
   .cellin.text { text-align:left; font-weight:500; font-size:1.05rem; }
+  .cellin.sm { font-size:1rem; padding:8px; }
   .row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
   .row3 .cellin { font-size:1rem; padding:8px; }
   .out { display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; padding-top:10px; border-top:1px solid var(--soft); }
   .out b { font-family:var(--display); font-size:1.15rem; }
-  .linkbtn { background:none; border:0; padding:6px 0; color:var(--teal); text-decoration:underline; font-size:.92rem; }
+  .linkbtn { background:none; border:0; padding:6px 0; color:var(--teal); text-decoration:underline; font-size:.92rem; cursor:pointer; }
   .badge { display:inline-block; font-family:var(--display); font-weight:600; font-size:.85rem; padding:2px 10px; border-radius:3px; }
   .badge.ok { background:#DDF0E5; color:var(--good); }
   .badge.no { background:var(--bad); color:#fff; }
   .badge.na { background:var(--soft); color:var(--muted); }
+  .badge.warn { background:#FCEBD0; color:#6B4200; }
+  .badge.full { background:var(--cell); color:#6B4200; border:1px solid var(--cell-edge); }
 
   .btn { display:inline-block; font-family:var(--display); font-weight:600; border-radius:4px; padding:12px 18px; border:2px solid var(--teal); background:var(--teal); color:#fff; text-decoration:none; text-align:center; font-size:1rem; }
   .btn.ghost { background:#fff; color:var(--teal); }
   .btn.block { display:block; width:100%; }
-  .btn.small { padding:8px 12px; font-size:.92rem; }
   .btn.danger { border-color:var(--bad); background:#fff; color:var(--bad); }
+  .navrow { display:flex; justify-content:space-between; align-items:center; gap:10px; width:100%; text-align:left; background:#fff; border:1px solid var(--grid); padding:14px; margin-bottom:10px; font-family:var(--display); font-weight:600; font-size:1.02rem; color:var(--ink); }
+  .navrow small { display:block; font-family:var(--body); font-weight:400; color:var(--muted); font-size:.88rem; }
 
   .list { list-style:none; margin:0; padding:0; }
   .list li { display:grid; grid-template-columns:1fr auto auto; gap:8px; align-items:center; padding:10px 0; border-bottom:1px solid var(--soft); }
@@ -78,6 +87,7 @@
   .check { display:flex; align-items:center; gap:8px; margin-top:6px; font-size:1rem; color:var(--ink); }
   .check input[type="checkbox"] { flex:none; width:22px; height:22px; accent-color:var(--teal); }
   .check .cellin { margin-top:0; flex:1; min-width:0; }
+  .check .fee { flex:0 0 76px; text-align:right; }
 
   .tblwrap { overflow-x:auto; }
   table.sum { width:100%; border-collapse:collapse; font-size:.84rem; }
@@ -85,29 +95,39 @@
   table.sum th:first-child, table.sum td:first-child { text-align:left; }
   table.sum th { background:var(--soft); font-family:var(--display); font-weight:600; font-size:.82rem; }
   table.sum tr.strong td { font-weight:700; background:var(--soft); }
+  table.sum.cmp { font-size:.9rem; }
+  table.sum.cmp td, table.sum.cmp th { padding:8px 6px; }
   .neg { color:var(--bad); }
-  .bars { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:end; height:150px; margin-top:8px; }
-  .bars .col { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:4px; }
-  .bars .pair { display:flex; align-items:flex-end; gap:5px; height:100%; width:100%; justify-content:center; }
+  .bars { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:6px; align-items:end; height:150px; margin-top:12px; }
+  .bars .col { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:4px; min-width:0; }
+  .bars .pair { display:flex; align-items:flex-end; gap:3px; height:100%; width:100%; justify-content:center; }
   .bars .b { width:38%; background:var(--teal); min-height:2px; }
   .bars .b.p { background:#E08E0B; }
   .bars .b.p.loss { background:var(--bad); }
-  .bars .lab { font-size:.85rem; color:var(--muted); }
+  .bars .lab { font-size:.78rem; color:var(--muted); white-space:nowrap; }
   .legend { display:flex; gap:16px; font-size:.85rem; color:var(--muted); margin-top:8px; }
   .legend i { display:inline-block; width:12px; height:12px; margin-right:5px; vertical-align:-1px; }
   .status { margin-top:10px; padding:10px 12px; font-family:var(--display); font-weight:600; background:var(--soft); }
   .status.warn { background:#FCEBD0; color:#6B4200; }
   .status.over { background:var(--bad); color:#fff; }
+  .status.good { background:var(--good); color:#fff; }
   .kv { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--soft); }
-  .kv b { font-variant-numeric:tabular-nums; }
+  .kv b { font-variant-numeric:tabular-nums; text-align:right; }
+  .kv.big b { font-family:var(--display); font-size:1.15rem; }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+  .tile { background:#fff; border:1px solid var(--grid); padding:10px 12px; }
+  .tile span { display:block; font-size:.85rem; color:var(--muted); }
+  .tile b { font-family:var(--display); font-size:1.2rem; font-variant-numeric:tabular-nums; }
+  details.box > summary { cursor:pointer; font-family:var(--display); font-weight:600; padding:4px 0; }
+  .prod { border-top:1px solid var(--soft); padding:10px 0; }
+  .prod .head { display:flex; justify-content:space-between; gap:8px; align-items:center; }
 
   .profitbar { position:fixed; left:0; right:0; bottom:calc(62px + env(safe-area-inset-bottom)); z-index:6; }
   .profitbar .in { max-width:560px; margin:0 auto; background:var(--cell); border-top:2px solid var(--cell-edge); padding:8px 16px; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
   .profitbar b { font-family:var(--display); font-size:1.2rem; font-variant-numeric:tabular-nums; }
-  .profitbar .neg { color:var(--bad); }
   .tabs { position:fixed; left:0; right:0; bottom:0; z-index:7; background:#fff; border-top:1px solid var(--grid); padding-bottom:env(safe-area-inset-bottom); }
-  .tabs .in { max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); }
-  .tabs button { border:0; background:#fff; padding:9px 2px 10px; font-family:var(--display); font-weight:500; font-size:.85rem; color:var(--muted); border-top:3px solid transparent; }
+  .tabs .in { max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); }
+  .tabs button { border:0; background:#fff; padding:9px 2px 10px; font-family:var(--display); font-weight:500; font-size:.8rem; color:var(--muted); border-top:3px solid transparent; }
   .tabs button .n { display:block; font-weight:700; font-size:1.05rem; }
   .tabs button[aria-current="page"] { color:var(--teal); border-top-color:var(--teal); font-weight:700; }
 
@@ -130,56 +150,91 @@ const SHOP = { name: "กำไรชัด", lineUrl: "https://line.me/R/ti/p/%
 const KEY = "kamraichad-trial-v1";
 const MONTHS = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
 const DEFAULT_CHANNELS = [
-  { name: "Shopee", on: true }, { name: "TikTok Shop", on: true }, { name: "Lazada", on: true },
-  { name: "LINE / Facebook", on: true }, { name: "หน้าร้าน", on: false }, { name: "อื่นๆ", on: false }];
+  { name: "Shopee", on: true, fee: 12 }, { name: "TikTok Shop", on: true, fee: 10 }, { name: "Lazada", on: true, fee: 12 },
+  { name: "LINE / Facebook", on: true, fee: 0 }, { name: "หน้าร้าน", on: false, fee: 0 }, { name: "อื่นๆ", on: false, fee: 0 }];
 const CATS = ["ต้นทุนสินค้า", "ค่ากล่อง/ค่าแพ็ก", "ค่าจ้าง", "ค่าเช่า/น้ำ/ไฟ/เน็ต", "อื่นๆ"];
-const VAT_LIMIT = 1800000;
+/* ค่าคงที่ทางภาษี ปีภาษี 2569 (ชุดเดียวกับไฟล์ Excel ชุดเต็ม) */
+const TAX = { flatRate: 0.60, altRate: 0.005, altMinIncome: 120000, altIgnore: 5000, vatLimit: 1800000, personal: 60000,
+              fileSingle: 60000, fileMarried: 120000, salaryRate: 0.50, salaryCap: 100000,
+              brackets: [[0, 0], [150000, 0.05], [300000, 0.10], [500000, 0.15], [750000, 0.20], [1000000, 0.25], [2000000, 0.30], [5000000, 0.35]] };
+const ALLOW = [
+  ["spouse", "คู่สมรสที่ไม่มีเงินได้", "60,000 บาท"],
+  ["child", "บุตร", "คนละ 30,000 บาท คนที่ 2 เป็นต้นไปที่เกิดตั้งแต่ปี 2561 คนละ 60,000 บาท"],
+  ["parents", "อุปการะเลี้ยงดูบิดามารดา", "คนละ 30,000 บาท (อายุ 60 ปีขึ้นไป เงินได้ไม่เกิน 30,000 บาทต่อปี)"],
+  ["sso", "เงินสมทบประกันสังคม", "ตามที่จ่ายจริง ปี 2569 สูงสุด 10,500 บาท"],
+  ["ins", "เบี้ยประกันชีวิตและประกันสุขภาพตนเอง", "รวมกันไม่เกิน 100,000 บาท (สุขภาพไม่เกิน 25,000 บาท)"],
+  ["parentIns", "เบี้ยประกันสุขภาพบิดามารดา", "ไม่เกิน 15,000 บาท"],
+  ["retire", "กองทุนเพื่อการเกษียณ (RMF, PVD, กบข., ประกันบำนาญ, กอช.)", "รวมกันไม่เกิน 500,000 บาท และมีเพดานย่อยตามแต่ละประเภท"],
+  ["esg", "กองทุน Thai ESG / Thai ESGX", "ไม่เกิน 30% ของเงินได้ และไม่เกิน 300,000 บาท"],
+  ["home", "ดอกเบี้ยเงินกู้ซื้อที่อยู่อาศัย", "ไม่เกิน 100,000 บาท"],
+  ["other", "ค่าลดหย่อนอื่นๆ", "ยอดรวมรายการอื่นที่คุณมีสิทธิ"]];
+const UNLOCK = ["bf27f4d74f8a81ca","aa5c5580e2652ab3","94febbb50f3487b9","da074b2d9026dd6f","ea1553b4a3f64c8c","52845734e9230753","7561d38ed2fd9d7e","1e9c229d14b13afd","32385c3698c1cbde","4c67d7dd76368ff0","2292b32932494b5f","8ad894a2bbd8136e","b86996fdbe5ae663","ad8fa184088147dd","56fda60485714d31","c857d3ce6f6ef4d5","2679a214f2696e9b","17e5bbf41b216b63","179ab56eb5ea013a","ace1d250d2e3229a","a6190ec48aa8d692","804d82807e92711a","92ed9886ecfa5e2f","98aeb5ce75ff355e","3340c3a6108fe2a0","646e929b561e3f6c","1e1ac028ad12c803","b5ea547d21b83017","80120124031fcea8","276b4d856bb51a94","ed311dac5280f67d","1212aa87646f8e6e","81dab28e4fa9769c","46fd99ff98f40cd2","4aa3575acacb9214","8e5767faea03d5e7","16f047426b619776","8854be65644d541f","e9063cfec87644f3","170cb63ef9393b1f","a4a7f977a97fdcc8","889f37e28cf90fac","3d087b67231e9872","fec34c8a67b4e788","4d78eea117b7cd48","3dc040b1f7d9743e","52196ca4cb34b34c","cc3a5c0f0a30791d","afc1e66429dcce3a","3eaa177a4e3e05d7","bb61454b266e9f3c","feb9925bd537691e","362bb2e8a8bb244d","1cea1aeb06bf0828","3412fd9fc1a87d2c","c56eff53c40a29f2","32201ee929f2e582","99f44cf5e20d8353","497c23b49273ec46","09c6181dbadd598d","348a5416ef8786d0","a2e0e7439562f135","821d22e97b16e8f2","4d917423c18c6301","328cb30874bd5823","e1a4b34a354beb0f","38c8dadd1ea39139","0a37f17e512fb23e","0e66e23c5e2944dd","81ccb1d026a7f255","be9532255405bc97","897ba15d57056f69","327fb0cf0553db82","d1159fc7e2e48173","a63d17f47493ccbf","82c83d702fee0fb8","a7403fc457dce4ba","ffc700155120bfe5","8fe72ed7e760a900","6a87002effe897da","3e098109c591967f","e168ff58b03416c6","39a8e03bcf4d8417","8c8eb0e1fa477e87","4404c1429fa6195c","d45380fcdcbdf51c","4f9bea35c5010d9a","b564542b4f6231ec","98f8f9bdd2501ac1","36524c761e6c125b","a040ee97be04c86d","7c358ea4d0d73966","7fb8b245eddd37be","4703f4cd14069573","db2b34c3d5a586b1","426804a9d22855a1","e501799b2e865466","6b26e83163949a89","a44a74c9bdc8ca91","72c4a303d252fcdf","d7672fad2e19b932","c14914164124f070","aa2d9354fe360211","40c282410bd1ecfe","4001038a0205fb92","77e0398b12d0087d","776e4579661d3903","f5d40f5957e093c5","4ff8926e7a96b408","92419017a1adfd6c","23ffb5cd56f4cc26","1bac005217d48238","dbb00f4cdd0c4015","ddad557d3ca7b7c7","706046ca8f628de6","68d50ccca652c711","fdc5ab980552ebd6","24660ed48538b710","fbfbf0d80f2f65ad","f3cbad6cf3ce99a8","c05fc4d419a8d9dd","ac1f0a74b84a590a","921fbfed01d00bef","7979de5942f98165","3bef4158628d3045","5404eefdf7389874","173fe13f3865f4bd","886c253dbede5c26","1002e8ef71aac820","2febf1f77a5499b6","a889990dfbd5be41","4bbc67b09868c8c0","6344c24ba75178b6","15f737fdef723439","7ca3549f3f1b8eec","5278c6900c8f046c","1893c41a227eb6d3","64987b1a9721d537","1106840d6554726f","e79dfd246016a014","e4ca81cf10f789eb","8a2c7d62621b468e","63ca677e33d802ea","fbfc80d41efc714a","6a769c990cafadc8","15bdcb6b239d9b54","44fa9cd0f651e818","c885df9b678ac8ab","de618ace2787fb6b","4dd2a586626b3767","4208362bb4b583a3","175f0c9af7312248","ad51f93ce9752f51","e05f64d64f3ea9ef","1ff73f69a1fbf9e9","3b783f8685116735","b38bc1bb3bdb2162","9dd3fa22bc69e719","18475a785638ca2b","1ff7976c42e308d4","663b613697195404","c6b61ea8c989661b","4c9f2e0259485764","d956861cdb1da1f0","9c61bd38284febfa","7e60dff085c75eb0","60f0df8c3447a429","fa7778f998115b42","050676b2b3a27fe8","545d6f94beb79a78","fcf10eb2d5af9f33","b99dafbf3e2f2edc","cb0e14b9acc5df4b","271b826c6200ae92","26f3dcea03826218","1354b720aa947143","9b6ee8f36ab2fc9e","c0451399b2e4c077","04d5fb4dd37e3853","011e0f4a9a42299b","1c9d5dac9028327a","2317942674dba80f","94f7e81b3350e20e","0d525ada576aa17d","ab368dae0004056a","1063dcbb26e71415","d594a6f5da6e6ee6","ee274e736adedc71","2badd4c374cd06d3","11c80072bb7c99db","0fca82a796cf03fd","6e7adbc67a08432f","905287fda43c2652","d921e1cea0ff0743","87908de6083b3efc","66269dc3f1112f4b","07916ff8a2f2c459","f42bae53c974c8d2","f782661be8a9de32","a4b7be704cb6fad9","28f0699212f08e48","e190a2d1af0335b4","9321b098635de537","2c68d108f0b18213","db70da4e0793a99a","3b56c05f0af1cc5c","b8d9f213cca9addc","c44c269880c11cb2","03777d8a7f08ee24","0a247862213fcfac","c12def11666a39d2","1aa36dfce3754bc4","3ce1fb1d5fc3ab72","cee4f5708da59cff","7172401b481a0be7","ad29d971a7e52f0d","0b6ee616be87ecdb","dcae317ef2363b47","4ef5d4221e1cea09","3110c73ee455a882","af5d9d550f2b88b5","77b7d811143f4973","416905ae84163551","aaeab1da9afac7bd","c7b6b8948e64b919","ec904008a8432604","96d65f65f57afc26","04d9d2bb73a12e3c","3d0b82cc6a630456","a7a7721e7934c358","40aed555d393a0f6","75363eed8a202290","c0fe739778d94800","6147767919d74f7e","c100984221bf2105","ee7e5e6cf896d26a","a65456825243d9a3","e3d5a2f57bd271d5","a7d7078f872e5966","07e6e5811c2f85df","0e818ae4fa93f9f9","0b8bbefd91f8f56e","521fd69b3b576674","0f9bf4a5cb64f1bd","a0a8253c65f04f39","cbd1e46f3d29f5f7","89704ff1cbcbdd5d","16f1ea6911288adc","cc03adac138e347f","4c5bd5b195f01b67","0d3c61ec973c012f","f154efc9892a43c8","14a353ab31b9a8d1","6537b4dffe8518f7","0e709943f1d0dcfd","33e0381f79d84d30","0de5f582f999f27a","327274876181795c","db334ea58d39088f","ee648c254fbf648f","14d2515caadef7e9","badd906f50f17a36","a195500e675a69ae","643134abda4ebe0f","de70fdf33f8dd8e1","61e1d2fdc7436a7e","215b3468b29a1490","74c1a345681d235d","b9646ce5c97b7abe","19d78ad23f3bfd7c","c94504912e1064bf","1b05f113a0ae4b77","0448da98ef79e818","6f89b990830a333e","3def3d1f02fa066d","8b246b4797a0ff97","d15e3a4ec9020335","f35dcfb6d3bcd927","0c8c533bd82350fa","84f10c68f048fb7b","0ca41db6f17fafdd","5093ded28bffb583","51af7ef1c3b8a312","1e1a32928b7d0e77","b2f256456cc0cd01","cfa195183034938c","54a164daf74001e7","2e8c4afa07435be0","1e80159a1d07cf22","a0acba917f03aaa9","ff6eea01cca88c72","e7d3956b053b51c8","43f1adb266ec125b","9896f8da83db7d19","d441e9e9664dcfce","5e58e9fe66497231","2e6f5220da909a95","d77c5d297c1b1847","cf7ba7dbe6437d2d","533efbd6ed7d7b99"];/*UNLOCK_HASHES*/
 
 /* ---------- ข้อมูล ---------- */
+const pad2 = m => String(m).padStart(2, "0");
+const keyOf = (y, m) => y + "-" + pad2(m);
+const blankRow = () => ({ s: "", f: "", sh: "", ad: "", pay: "" });
+const nowBE = () => new Date().getFullYear() + 543;
 function blankState() {
   const now = new Date();
-  return { v: 1, started: false, shop: "", startMonth: now.getMonth() + 1, yearBE: now.getFullYear() + 543,
-           channels: DEFAULT_CHANNELS.map(c => ({ ...c })),
-           sales: [0, 1, 2].map(() => DEFAULT_CHANNELS.map(() => ({ s: "", f: "", sh: "", ad: "", pay: "" }))),
-           expenses: [], nextId: 1 };
+  return { v: 2, started: false, shop: "", startMonth: now.getMonth() + 1, yearBE: nowBE(),
+           channels: DEFAULT_CHANNELS.map(c => ({ ...c })), sales: {}, expenses: [], nextId: 1,
+           code: "", taxYear: nowBE(), targetMargin: 20, products: [],
+           tax: { married: false, flatOk: true, salary: "", wht: "", pnd94: "", donation: "", halfOther: "", allow: {} } };
 }
-function load() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return blankState();
-    return normalize(JSON.parse(raw));
-  } catch (e) { return blankState(); }
-}
+function clean(v) { if (v === "" || v == null) return ""; const n = Number(v); return isFinite(n) && n >= 0 ? n : ""; }
 function normalize(d) {
   const b = blankState();
   if (!d || typeof d !== "object") return b;
-  const s = { ...b, ...d };
-  s.channels = Array.isArray(d.channels) && d.channels.length === 6 ? d.channels.map((c, i) => ({ name: String(c.name || b.channels[i].name).slice(0, 30), on: !!c.on })) : b.channels;
-  s.sales = [0, 1, 2].map(m => b.channels.map((_, i) => {
-    const x = (d.sales && d.sales[m] && d.sales[m][i]) || {};
-    return { s: clean(x.s), f: clean(x.f), sh: clean(x.sh), ad: clean(x.ad), pay: clean(x.pay) };
-  }));
-  s.expenses = Array.isArray(d.expenses) ? d.expenses.filter(e => e && [0, 1, 2].includes(e.m)).map(e => ({
-    id: Number(e.id) || 0, m: e.m, name: String(e.name || "").slice(0, 60), cat: CATS.includes(e.cat) ? e.cat : "อื่นๆ", amt: Math.max(0, Number(e.amt) || 0), doc: !!e.doc })) : [];
-  s.nextId = Math.max(1, ...s.expenses.map(e => e.id + 1));
+  const s = { ...b, ...d, v: 2 };
   s.startMonth = Math.min(12, Math.max(1, parseInt(s.startMonth, 10) || 1));
   s.yearBE = parseInt(s.yearBE, 10) || b.yearBE;
+  s.taxYear = parseInt(s.taxYear, 10) || b.taxYear;
   s.shop = String(s.shop || "").slice(0, 40);
   s.started = !!s.started;
+  s.code = String(s.code || "").slice(0, 20);
+  s.targetMargin = Math.min(90, Math.max(0, Number(s.targetMargin) || 0));
+  s.channels = Array.isArray(d.channels) && d.channels.length === 6
+    ? d.channels.map((c, i) => ({ name: String((c && c.name) || b.channels[i].name).slice(0, 30), on: !!(c && c.on),
+        fee: c && c.fee != null && isFinite(Number(c.fee)) ? Math.min(99, Math.max(0, Number(c.fee))) : b.channels[i].fee }))
+    : b.channels;
+  const row = x => { x = x || {}; return { s: clean(x.s), f: clean(x.f), sh: clean(x.sh), ad: clean(x.ad), pay: clean(x.pay) }; };
+  const monthIndex = m => { const i = s.startMonth - 1 + m; return keyOf(s.yearBE + Math.floor(i / 12), i % 12 + 1); };
+  s.sales = {};
+  if (Array.isArray(d.sales)) {                       /* ข้อมูลรุ่นแรก: เก็บเป็นลำดับเดือน 0-2 */
+    d.sales.slice(0, 3).forEach((rows, m) => { if (Array.isArray(rows)) s.sales[monthIndex(m)] = [0, 1, 2, 3, 4, 5].map(i => row(rows[i])); });
+  } else if (d.sales && typeof d.sales === "object") {
+    Object.keys(d.sales).forEach(k => { if (/^\d{4}-\d{2}$/.test(k) && Array.isArray(d.sales[k])) s.sales[k] = [0, 1, 2, 3, 4, 5].map(i => row(d.sales[k][i])); });
+  }
+  s.expenses = (Array.isArray(d.expenses) ? d.expenses : []).map(e => {
+    if (!e) return null;
+    const k = typeof e.k === "string" && /^\d{4}-\d{2}$/.test(e.k) ? e.k : ([0, 1, 2].includes(e.m) ? monthIndex(e.m) : null);
+    if (!k) return null;
+    return { id: Number(e.id) || 0, k, name: String(e.name || "").slice(0, 60), cat: CATS.includes(e.cat) ? e.cat : "อื่นๆ", amt: Math.max(0, Number(e.amt) || 0), doc: !!e.doc };
+  }).filter(Boolean);
+  s.products = (Array.isArray(d.products) ? d.products : []).slice(0, 60).map(p => ({
+    id: Number(p && p.id) || 0, name: String((p && p.name) || "").slice(0, 50), ch: Math.min(5, Math.max(0, parseInt(p && p.ch, 10) || 0)),
+    cost: clean(p && p.cost), pack: clean(p && p.pack), price: clean(p && p.price) }));
+  s.nextId = Math.max(1, ...s.expenses.map(e => e.id + 1), ...s.products.map(p => p.id + 1));
+  const t = (d.tax && typeof d.tax === "object") ? d.tax : {};
+  s.tax = { married: !!t.married, flatOk: t.flatOk !== false, salary: clean(t.salary), wht: clean(t.wht), pnd94: clean(t.pnd94),
+            donation: clean(t.donation), halfOther: clean(t.halfOther), allow: {} };
+  ALLOW.forEach(([k]) => { s.tax.allow[k] = clean(t.allow && t.allow[k]); });
   return s;
 }
-function clean(v) { if (v === "" || v == null) return ""; const n = Number(v); return isFinite(n) && n >= 0 ? n : ""; }
+function load() { try { const raw = localStorage.getItem(KEY); return raw ? normalize(JSON.parse(raw)) : blankState(); } catch (e) { return blankState(); } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 const n0 = v => (v === "" || v == null ? 0 : Number(v) || 0);
 
-/* ---------- คำนวณ (ใช้กฎเดียวกับไฟล์ Excel รุ่นทดลอง) ---------- */
-function monthLabel(st, m) {
-  const i = st.startMonth - 1 + m;
-  return MONTHS[i % 12] + " " + (st.yearBE + Math.floor(i / 12));
-}
-function computeAll(st) {
-  const months = [0, 1, 2].map(m => {
-    const ch = st.sales[m].map((x, i) => {
+/* ---------- คำนวณ (กฎเดียวกับไฟล์ Excel) ---------- */
+function trialKeys(st) { return [0, 1, 2].map(m => { const i = st.startMonth - 1 + m; return keyOf(st.yearBE + Math.floor(i / 12), i % 12 + 1); }); }
+function yearKeys(y) { return MONTHS.map((_, i) => keyOf(y, i + 1)); }
+function labelOf(k, withYear) { const [y, m] = k.split("-"); return MONTHS[Number(m) - 1] + (withYear ? " " + y : ""); }
+function computeAll(st, keys) {
+  const months = keys.map(k => {
+    const rows = st.sales[k] || [];
+    const ch = st.channels.map((_, i) => {
+      const x = rows[i] || blankRow();
       const has = x.s !== "";
       const expected = n0(x.s) - n0(x.f) - n0(x.sh) - n0(x.ad);
       const check = (!has || x.pay === "") ? "" : (Math.abs(n0(x.pay) - expected) <= 1 ? "ตรง" : "ไม่ตรง");
@@ -187,76 +242,171 @@ function computeAll(st) {
     });
     const sales = ch.reduce((a, c) => a + c.sales, 0);
     const plat = ch.reduce((a, c) => a + c.plat, 0);
-    const exps = st.expenses.filter(e => e.m === m);
+    const exps = st.expenses.filter(e => e.k === k);
     const other = exps.reduce((a, e) => a + e.amt, 0);
+    const docOther = exps.filter(e => e.doc).reduce((a, e) => a + e.amt, 0);
     const profit = sales - plat - other;
-    return { label: monthLabel(st, m), ch, sales, plat, other, profit, margin: sales ? profit / sales : 0 };
+    return { key: k, label: labelOf(k, true), short: labelOf(k, false), ch, sales, plat, other, doc: plat + docOther, profit, margin: sales ? profit / sales : 0 };
   });
   const tot = k => months.reduce((a, x) => a + x[k], 0);
-  const total = { sales: tot("sales"), plat: tot("plat"), other: tot("other"), profit: tot("profit") };
+  const total = { sales: tot("sales"), plat: tot("plat"), other: tot("other"), profit: tot("profit"), doc: tot("doc") };
   total.margin = total.sales ? total.profit / total.sales : 0;
+  const inKeys = e => keys.includes(e.k);
   const byChannel = st.channels.map((c, i) => ({ name: c.name, on: c.on, sales: months.reduce((a, x) => a + x.ch[i].sales, 0) }));
-  const byCat = CATS.map(cat => ({ cat, amt: st.expenses.filter(e => e.cat === cat).reduce((a, e) => a + e.amt, 0) }));
+  const byCat = CATS.map(cat => ({ cat, amt: st.expenses.filter(e => inKeys(e) && e.cat === cat).reduce((a, e) => a + e.amt, 0) }));
   const mismatch = months.reduce((a, x) => a + x.ch.filter(c => c.check === "ไม่ตรง").length, 0);
-  const noDoc = st.expenses.filter(e => !e.doc).reduce((a, e) => a + e.amt, 0);
+  const noDoc = st.expenses.filter(e => inKeys(e) && !e.doc).reduce((a, e) => a + e.amt, 0);
   const active = months.filter(x => x.sales > 0).length;
   const avg = active ? total.sales / active : 0;
-  const year = avg * 12, vatPct = year / VAT_LIMIT;
+  const year = avg * 12, vatPct = year / TAX.vatLimit;
   const vat = total.sales === 0 ? { cls: "", text: "ยังไม่ได้กรอกยอดขาย" }
     : vatPct > 1 ? { cls: "over", text: "ถ้าขายเท่านี้ทั้งปีจะเกินเกณฑ์ VAT" }
     : vatPct >= 0.7 ? { cls: "warn", text: "ใกล้เกณฑ์ VAT ควรดูยอดสะสมทุกเดือน" }
     : { cls: "", text: "ยังห่างจากเกณฑ์ VAT" };
   return { months, total, byChannel, byCat, mismatch, noDoc, avg, year, vatPct, vat };
 }
+function progTax(net) { return TAX.brackets.reduce((a, [lo, rate], i) => a + (net > lo ? (net - lo) * (rate - (i ? TAX.brackets[i - 1][1] : 0)) : 0), 0); }
+function taxOneWay(sales, expense, otherNet, allowance, donation) {
+  const net408 = Math.max(0, sales - expense);
+  const total = net408 + otherNet;
+  const remain = Math.max(0, total - allowance);
+  const don = Math.min(donation, remain * 0.1);
+  const net = Math.max(0, remain - don);
+  const prog = progTax(net);
+  const alt = sales >= TAX.altMinIncome ? sales * TAX.altRate : 0;
+  const tax = alt > TAX.altIgnore ? Math.max(prog, alt) : prog;
+  return { expense, net408, total, remain, don, net, prog, alt, tax };
+}
+/* c = ผล computeAll ของ 12 เดือนในปีภาษี */
+function computeTax(st, c) {
+  const t = st.tax, sales = c.total.sales, doc = c.total.doc;
+  const salary = n0(t.salary);
+  const salaryNet = salary - Math.min(salary * TAX.salaryRate, TAX.salaryCap);
+  const allowance = TAX.personal + ALLOW.reduce((a, [k]) => a + n0(t.allow[k]), 0);
+  const flat = taxOneWay(sales, sales * TAX.flatRate, salaryNet, allowance, n0(t.donation));
+  const actual = taxOneWay(sales, doc, salaryNet, allowance, n0(t.donation));
+  const paid = n0(t.wht) + n0(t.pnd94);
+  const threshold = t.married ? TAX.fileMarried : TAX.fileSingle;
+  const best = sales === 0 ? "none" : (t.flatOk ? (flat.tax <= actual.tax ? "flat" : "actual") : "actual");
+  const expected = t.flatOk ? Math.min(flat.tax, actual.tax) : actual.tax;
+  const h = c.months.slice(0, 6);
+  const hSales = h.reduce((a, x) => a + x.sales, 0), hDoc = h.reduce((a, x) => a + x.doc, 0);
+  const hAllow = TAX.personal / 2 + n0(t.halfOther);
+  const hFlat = taxOneWay(hSales, hSales * TAX.flatRate, 0, hAllow, 0);
+  const hActual = taxOneWay(hSales, hDoc, 0, hAllow, 0);
+  /* เรดาร์ VAT */
+  const used = sales / TAX.vatLimit, left = Math.max(0, TAX.vatLimit - sales);
+  const active = c.months.filter(x => x.sales > 0).length;
+  const avg = active ? sales / active : 0;
+  let cum = 0, cross = "";
+  c.months.forEach(x => { cum += x.sales; if (!cross && cum > TAX.vatLimit) cross = x.short; });
+  return {
+    sales, doc, noDoc: c.total.plat + c.total.other - doc, salaryNet, allowance, flat, actual, paid, best, expected,
+    save: t.flatOk ? Math.abs(flat.tax - actual.tax) : 0,
+    dueFlat: flat.tax - paid, dueActual: actual.tax - paid,
+    pctOfProfit: c.total.profit <= 0 ? 0 : expected / c.total.profit,
+    mustFile: sales > threshold,
+    half: { sales: hSales, doc: hDoc, allowance: hAllow, flat: hFlat, actual: hActual,
+            expected: t.flatOk ? Math.min(hFlat.tax, hActual.tax) : hActual.tax, mustFile: hSales > threshold },
+    vat: { used, left, avg, monthsTo: used >= 1 ? 0 : (avg === 0 ? null : Math.ceil(left / avg)), cross,
+           cls: used > 1 ? "over" : used >= 0.7 ? "warn" : "",
+           text: used > 1 ? "เกินเกณฑ์แล้ว ต้องยื่นจด VAT ภายใน 30 วันนับจากวันที่รายรับเกิน" : used >= 0.7 ? "ใกล้ถึงเกณฑ์ เตรียมตัวจด VAT" : "ยังห่างจากเกณฑ์" }
+  };
+}
+function priceCalc(p, st) {
+  if (p.price === "" || p.cost === "") return null;
+  const fee = (st.channels[p.ch] ? st.channels[p.ch].fee : 0) / 100, target = st.targetMargin / 100;
+  const base = n0(p.cost) + n0(p.pack), price = n0(p.price);
+  const feeBaht = price * fee, profit = price - feeBaht - base, margin = price ? profit / price : 0;
+  return { fee, feeBaht, profit, margin,
+           breakeven: fee >= 1 ? null : base / (1 - fee),
+           targetPrice: fee + target >= 1 ? null : base / (1 - fee - target),
+           result: profit < 0 ? "ขาดทุน" : margin < target ? "กำไรต่ำกว่าเป้า" : "ผ่าน" };
+}
+function fillDemoMonth(st, k, thousand, withPay, shortPay) {
+  const s = thousand * 1000, share = [0.45, 0.30, 0.10, 0.15, 0, 0];
+  const rates = [[0.12, 0.03, 0.04], [0.10, 0.03, 0.06], [0.12, 0.03, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  const rows = [0, 1, 2, 3, 4, 5].map(blankRow); let plat = 0;
+  share.forEach((p, i) => {
+    if (!p) return;
+    const sv = Math.round(s * p), parts = rates[i].map(r => Math.round(s * p * r));
+    plat += parts.reduce((a, b) => a + b, 0);
+    const x = rows[i]; x.s = sv; x.f = parts[0] || ""; x.sh = parts[1] || ""; x.ad = parts[2] || "";
+    if (i < 3 && withPay) x.pay = sv - parts.reduce((a, b) => a + b, 0) - (shortPay && i === 1 ? 450 : 0);
+  });
+  st.sales[k] = rows;
+  const pack = Math.round(s * 0.015);
+  [["ซื้อสินค้าเข้าร้าน", CATS[0], Math.round(s * 0.9) - plat - pack - 3000, true], ["กล่อง เทป บับเบิล", CATS[1], pack, true],
+   ["ค่าจ้างแพ็กของ", CATS[2], 3000, true], ["ค่าเดินทางไปรับของ", CATS[4], 1000, false]]
+    .forEach(([name, cat, amt, doc]) => st.expenses.push({ id: st.nextId++, k, name, cat, amt, doc }));
+}
 function demoState() {
   const st = blankState();
-  st.started = true; st.shop = "ร้านตัวอย่าง"; st.startMonth = 1; st.yearBE = 2570;
-  const monthly = [120, 130, 150], share = [0.45, 0.30, 0.10, 0.15, 0, 0];
-  const rates = [[0.12, 0.03, 0.04], [0.10, 0.03, 0.06], [0.12, 0.03, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
-  monthly.forEach((k, m) => {
-    const s = k * 1000; let plat = 0;
-    share.forEach((p, i) => {
-      if (!p) return;
-      const sv = Math.round(s * p), parts = rates[i].map(r => Math.round(s * p * r));
-      plat += parts.reduce((a, b) => a + b, 0);
-      const x = st.sales[m][i]; x.s = sv; x.f = parts[0] || ""; x.sh = parts[1] || ""; x.ad = parts[2] || "";
-      if (i < 3 && m < 2) x.pay = sv - parts.reduce((a, b) => a + b, 0) - (m === 1 && i === 1 ? 450 : 0);
-    });
-    const pack = Math.round(s * 0.015);
-    [["ซื้อสินค้าเข้าร้าน", CATS[0], Math.round(s * 0.9) - plat - pack - 3000, true], ["กล่อง เทป บับเบิล", CATS[1], pack, true],
-     ["ค่าจ้างแพ็กของ", CATS[2], 3000, true], ["ค่าเดินทางไปรับของ", CATS[4], 1000, false]]
-      .forEach(([name, cat, amt, doc]) => st.expenses.push({ id: st.nextId++, m, name, cat, amt, doc }));
-  });
+  st.started = true; st.shop = "ร้านตัวอย่าง"; st.startMonth = 1; st.yearBE = 2570; st.taxYear = 2570;
+  [120, 130, 150].forEach((t, m) => fillDemoMonth(st, keyOf(2570, m + 1), t, m < 2, m === 1));
+  return st;
+}
+/* ตัวอย่างทั้งปี: ยอดขาย 2,000,000 รายจ่ายมีเอกสาร 1,800,000 ตรงกับตัวอย่างของกรมสรรพากร */
+function demoYearState(code) {
+  const st = demoState(); st.code = code || "";
+  [140, 150, 160, 170, 170, 180, 190, 220, 220].forEach((t, i) => fillDemoMonth(st, keyOf(2570, i + 4), t, false, false));
+  st.products = [["เสื้อยืดคอกลม", 0, 95, 8, 199], ["เสื้อยืดคอกลม", 1, 95, 8, 189], ["กระเป๋าผ้า", 2, 60, 6, 79], ["พวงกุญแจ", 3, 18, 3, 49]]
+    .map(([name, ch, cost, pack, price]) => ({ id: st.nextId++, name, ch, cost, pack, price }));
   return st;
 }
 
+/* ---------- รหัสปลดล็อกชุดเต็ม ---------- */
+const normCode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+async function codeHash(code) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kamraichad|" + normCode(code)));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+async function verifyCode(code) { try { return normCode(code).length >= 8 && UNLOCK.includes(await codeHash(code)); } catch (e) { return false; } }
+
 /* ---------- แสดงผล ---------- */
 let state = load();
-let view = "sales", month = 0;
+let view = "sales", month = 0, full = false, unlockMsg = "";
 const root = document.getElementById("root");
 const fmt = n => Math.round(n).toLocaleString("en-US");
+const fmt2 = n => n == null ? "-" : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = n => (n * 100).toFixed(1) + "%";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const monthOptions = sel => MONTHS.map((m, i) => `<option value="${i + 1}"${i + 1 === sel ? " selected" : ""}>${m}</option>`).join("");
+const activeKeys = () => full ? yearKeys(state.taxYear) : trialKeys(state);
+const numIn = (attr, val, extra) => `<input class="cellin ${extra || ""}" type="number" inputmode="decimal" min="0" step="any" ${attr} value="${val}" placeholder="0">`;
+function yearChoices() {
+  const ys = new Set([nowBE() - 1, nowBE(), nowBE() + 1, state.taxYear]);
+  Object.keys(state.sales).forEach(k => ys.add(Number(k.slice(0, 4))));
+  state.expenses.forEach(e => ys.add(Number(e.k.slice(0, 4))));
+  return [...ys].filter(y => y > 2500).sort();
+}
 
 function render() {
   if (!state.started) { renderWelcome(); return; }
-  const c = computeAll(state);
+  const keys = activeKeys();
+  if (month >= keys.length) month = 0;
+  const c = computeAll(state, keys);
+  const tabs = [["sales", "1", "ยอดขาย"], ["exp", "2", "รายจ่าย"], ["sum", "3", "กำไร"], ["tax", "%", "ภาษี"], ["more", "⋯", "เพิ่มเติม"]];
+  const tabOf = (view === "price" || view === "cal") ? "more" : view;
+  const body = view === "sales" ? viewSales(c) : view === "exp" ? viewExp(c) : view === "sum" ? (full ? viewYear(c) : viewSum(c))
+    : view === "tax" ? (full ? viewTax(c) : viewLocked(c)) : view === "price" ? viewPrice() : view === "cal" ? viewCal() : viewMore();
   root.innerHTML = `
   <div class="app">
     <header class="top">
-      <div class="shop"><span>${esc(state.shop || "ร้านของฉัน")}</span><span>รุ่นทดลอง 3 เดือน</span></div>
+      <div class="shop"><span>${esc(state.shop || "ร้านของฉัน")}</span>
+        <span class="mode">${full ? `ชุดเต็ม ปีภาษี <select data-set="taxYear" aria-label="ปีภาษี">${yearChoices().map(y => `<option${y === state.taxYear ? " selected" : ""}>${y}</option>`).join("")}</select>` : "รุ่นทดลอง 3 เดือน"}</span></div>
       <div class="months" role="group" aria-label="เลือกเดือน">
-        ${c.months.map((x, m) => `<button type="button" data-month="${m}" aria-pressed="${m === month}">${esc(x.label)}</button>`).join("")}
+        ${c.months.map((x, m) => `<button type="button" data-month="${m}" aria-pressed="${m === month}">${esc(full ? x.short : x.label)}</button>`).join("")}
       </div>
     </header>
-    <main id="view">${view === "sales" ? viewSales(c) : view === "exp" ? viewExp(c) : view === "sum" ? viewSum(c) : viewSet()}</main>
+    <main id="view">${body}</main>
   </div>
   <div class="profitbar" aria-live="polite"><div class="in" id="pbar">${profitBar(c)}</div></div>
-  <nav class="tabs" aria-label="ขั้นตอน"><div class="in">
-    ${[["sales", "1", "ยอดขาย"], ["exp", "2", "รายจ่าย"], ["sum", "3", "กำไร"], ["set", "⚙", "ตั้งค่า"]]
-      .map(([v, n, t]) => `<button type="button" data-view="${v}" ${v === view ? 'aria-current="page"' : ""}><span class="n">${n}</span>${t}</button>`).join("")}
+  <nav class="tabs" aria-label="เมนู"><div class="in">
+    ${tabs.map(([v, n, t]) => `<button type="button" data-view="${v}" ${v === tabOf ? 'aria-current="page"' : ""}><span class="n">${n}</span>${t}</button>`).join("")}
   </div></nav>`;
+  const cur = root.querySelector('.months [aria-pressed="true"]');
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
 }
 function profitBar(c) {
   const x = c.months[month];
@@ -264,18 +414,18 @@ function profitBar(c) {
 }
 
 function viewSales(c) {
-  const x = c.months[month];
+  const x = c.months[month], rows = state.sales[x.key] || [];
   const cards = state.channels.map((ch, i) => {
     if (!ch.on) return "";
-    const v = state.sales[month][i], r = x.ch[i];
-    const f = (k, lab) => `<label class="f">${lab}<input class="cellin" type="number" inputmode="decimal" min="0" step="any" data-sale="${i}:${k}" value="${v[k]}" placeholder="0"></label>`;
-    return `<section class="card" data-ch="${i}">
+    const v = rows[i] || blankRow(), r = x.ch[i];
+    const f = (k, lab) => `<label class="f">${lab}${numIn(`data-sale="${i}:${k}"`, v[k])}</label>`;
+    return `<section class="card">
       <h3>${esc(ch.name)}</h3>
       ${f("s", "ยอดขายเต็ม ทั้งเดือน")}
       <div class="row3">${f("f", "ค่าธรรมเนียม")}${f("sh", "ค่าส่งที่ถูกหัก")}${f("ad", "ค่าโฆษณา")}</div>
       <div class="out"><span>ควรได้รับเงิน</span><b class="num" data-exp="${i}">${r.has ? fmt(r.expected) : "-"}</b></div>
       <details ${v.pay !== "" ? "open" : ""}><summary class="linkbtn">เช็กเงินที่โอนเข้าจริง (ไม่กรอกก็ได้)</summary>
-        <label class="f" style="margin-top:8px">เงินโอนเข้าจริง<input class="cellin" type="number" inputmode="decimal" min="0" step="any" data-sale="${i}:pay" value="${v.pay}" placeholder="0"></label>
+        <label class="f" style="margin-top:8px">เงินโอนเข้าจริง${numIn(`data-sale="${i}:pay"`, v.pay)}</label>
         <p data-chk="${i}">${checkBadge(r)}</p>
       </details>
     </section>`;
@@ -284,7 +434,7 @@ function viewSales(c) {
     <p class="hint">ดูตัวเลขจากรายงานการเงินรายเดือนของแต่ละแพลตฟอร์ม ช่องไหนไม่มีให้เว้นว่าง ยอดขายเต็มคือยอดที่ลูกค้าจ่าย ก่อนถูกหักค่าธรรมเนียม</p>
     ${cards}
     <button type="button" class="btn block" data-view="exp">ไปขั้นที่ 2 กรอกรายจ่าย</button>
-    <p class="muted" style="margin-top:12px">เพิ่มหรือเปลี่ยนชื่อช่องทางขายได้ที่ ตั้งค่า</p>`;
+    <p class="muted" style="margin-top:12px">เพิ่มหรือเปลี่ยนชื่อช่องทางขายได้ที่ เพิ่มเติม</p>`;
 }
 function checkBadge(r) {
   if (!r.has || r.check === "") return `<span class="badge na">ยังไม่ได้เช็ก</span>`;
@@ -293,7 +443,7 @@ function checkBadge(r) {
 
 function viewExp(c) {
   const x = c.months[month];
-  const items = state.expenses.filter(e => e.m === month);
+  const items = state.expenses.filter(e => e.k === x.key);
   return `<h2>ขั้นที่ 2 รายจ่ายอื่น ${esc(x.label)}</h2>
     <p class="hint">รายจ่ายที่แพลตฟอร์มไม่ได้หักให้ เช่น ค่าสินค้าที่ซื้อมาขาย ค่ากล่อง ค่าจ้าง จะจดทีละรายการ หรือรวมเป็นยอดทั้งเดือนก็ได้</p>
     <form class="card" id="expform" autocomplete="off">
@@ -318,28 +468,35 @@ function viewExp(c) {
     <button type="button" class="btn block" data-view="sum">ไปขั้นที่ 3 ดูกำไร</button>`;
 }
 
-function viewSum(c) {
-  const row = (lab, k, strong) => `<tr class="${strong ? "strong" : ""}"><td>${lab}</td>${c.months.map(x => `<td class="${x[k] < 0 ? "neg" : ""}">${fmt(x[k])}</td>`).join("")}<td class="${c.total[k] < 0 ? "neg" : ""}">${fmt(c.total[k])}</td></tr>`;
+function barsHtml(c) {
   const max = Math.max(1, ...c.months.map(x => Math.max(x.sales, Math.abs(x.profit))));
+  return `<div class="bars" role="img" aria-label="กราฟยอดขายและกำไรรายเดือน">
+      ${c.months.map(x => `<div class="col"><div class="pair"><div class="b" style="height:${Math.max(1, x.sales / max * 100)}%"></div><div class="b p ${x.profit < 0 ? "loss" : ""}" style="height:${Math.max(1, Math.abs(x.profit) / max * 100)}%"></div></div><span class="lab">${esc(x.short)}</span></div>`).join("")}
+    </div>
+    <div class="legend"><span><i style="background:var(--teal)"></i>ยอดขาย</span><span><i style="background:#E08E0B"></i>กำไร</span></div>`;
+}
+function breakdownHtml(c) {
   const chans = c.byChannel.filter(x => x.on || x.sales > 0);
   const cats = c.byCat.filter(x => x.amt > 0);
+  return `<section class="card"><h3>ยอดขายแยกช่องทาง</h3>
+      ${chans.map(x => `<div class="kv"><span>${esc(x.name)}</span><b>${fmt(x.sales)}</b></div>`).join("")}</section>
+    <section class="card"><h3>รายจ่ายอื่นแยกหมวด</h3>
+      ${cats.length ? cats.map(x => `<div class="kv"><span>${esc(x.cat)}</span><b>${fmt(x.amt)}</b></div>`).join("") : `<p class="muted">ยังไม่มีรายจ่ายอื่น</p>`}</section>`;
+}
+
+function viewSum(c) {
+  const row = (lab, k, strong) => `<tr class="${strong ? "strong" : ""}"><td>${lab}</td>${c.months.map(x => `<td class="${x[k] < 0 ? "neg" : ""}">${fmt(x[k])}</td>`).join("")}<td class="${c.total[k] < 0 ? "neg" : ""}">${fmt(c.total[k])}</td></tr>`;
   return `<h2>ขั้นที่ 3 กำไร 3 เดือน</h2>
     <p class="hint">หน้านี้ไม่ต้องกรอกอะไร ตัวเลขมาจากขั้นที่ 1 และ 2</p>
     <section class="card">
       <div class="tblwrap"><table class="sum">
-        <tr><th>รายการ</th>${c.months.map(x => `<th>${esc(x.label.split(" ")[0])}</th>`).join("")}<th>รวม</th></tr>
+        <tr><th>รายการ</th>${c.months.map(x => `<th>${esc(x.short)}</th>`).join("")}<th>รวม</th></tr>
         ${row("ยอดขาย", "sales")}${row("แพลตฟอร์มหัก", "plat")}${row("รายจ่ายอื่น", "other")}${row("กำไร", "profit", true)}
         <tr><td>กำไร %</td>${c.months.map(x => `<td>${pct(x.margin)}</td>`).join("")}<td>${pct(c.total.margin)}</td></tr>
       </table></div>
-      <div class="bars" role="img" aria-label="กราฟยอดขายและกำไรของสามเดือน">
-        ${c.months.map(x => `<div class="col"><div class="pair"><div class="b" style="height:${Math.max(1, x.sales / max * 100)}%"></div><div class="b p ${x.profit < 0 ? "loss" : ""}" style="height:${Math.max(1, Math.abs(x.profit) / max * 100)}%"></div></div><span class="lab">${esc(x.label.split(" ")[0])}</span></div>`).join("")}
-      </div>
-      <div class="legend"><span><i style="background:var(--teal)"></i>ยอดขาย</span><span><i style="background:#E08E0B"></i>กำไร</span></div>
+      ${barsHtml(c)}
     </section>
-    <section class="card"><h3>ยอดขายแยกช่องทาง</h3>
-      ${chans.map(x => `<div class="kv"><span>${esc(x.name)}</span><b>${fmt(x.sales)}</b></div>`).join("")}</section>
-    <section class="card"><h3>รายจ่ายอื่นแยกหมวด</h3>
-      ${cats.length ? cats.map(x => `<div class="kv"><span>${esc(x.cat)}</span><b>${fmt(x.amt)}</b></div>`).join("") : `<p class="muted">ยังไม่มีรายจ่ายอื่น</p>`}</section>
+    ${breakdownHtml(c)}
     <section class="card"><h3>สิ่งที่ควรดู</h3>
       <div class="kv"><span>เดือน/ช่องทางที่เงินโอนเข้าไม่ตรง</span><b>${c.mismatch}</b></div>
       <div class="kv"><span>รายจ่ายอื่นที่ไม่มีใบเสร็จ</span><b>${fmt(c.noDoc)} บาท</b></div></section>
@@ -349,30 +506,216 @@ function viewSum(c) {
       <div class="kv"><span>คิดเป็นของเกณฑ์จด VAT 1.8 ล้านบาท</span><b>${pct(c.vatPct)}</b></div>
       <div class="status ${c.vat.cls}">${esc(c.vat.text)}</div></section>
     <section class="card stack"><h3>อยากรู้ว่าทั้งปีต้องเสียภาษีเท่าไร</h3>
-      <p>ชุดเต็ม ${SHOP.fullPrice} บาท จ่ายครั้งเดียว ใช้ได้ทั้งปี เทียบภาษีหักเหมา 60% กับหักตามจริง และประมาณการ ภ.ง.ด.94 กับ ภ.ง.ด.90</p>
-      <a class="btn block" href="${SHOP.lineUrl}" rel="noopener">ถามหรือสั่งซื้อทาง LINE</a>
-      <a class="btn ghost block" href="${SHOP.site}" rel="noopener">ลองคิดภาษีทั้งปีฟรี</a></section>`;
+      <p>ชุดเต็มจดได้ทั้งปี และเทียบภาษีหักเหมา 60% กับหักตามจริงให้</p>
+      <button type="button" class="btn block" data-view="tax">ดูชุดเต็ม</button></section>`;
 }
 
-function viewSet() {
-  return `<h2>ตั้งค่า</h2>
+function viewYear(c) {
+  const t = computeTax(state, c);
+  const bestText = t.best === "none" ? "ยังไม่มียอดขาย" : (state.tax.flatOk && t.flat.tax === t.actual.tax) ? "เท่ากันทั้งสองวิธี" : t.best === "flat" ? "หักเหมา 60%" : "หักตามจริง";
+  return `<h2>ภาพรวมปีภาษี ${state.taxYear}</h2>
+    <p class="hint">หน้านี้ไม่ต้องกรอกอะไร ตัวเลขมาจากยอดขายและรายจ่ายที่กรอกไว้ทั้งปี</p>
+    <div class="tiles">
+      <div class="tile"><span>ยอดขายทั้งปี</span><b>${fmt(c.total.sales)}</b></div>
+      <div class="tile"><span>รายจ่ายรวม</span><b>${fmt(c.total.plat + c.total.other)}</b></div>
+      <div class="tile"><span>กำไร</span><b class="${c.total.profit < 0 ? "neg" : ""}">${fmt(c.total.profit)}</b></div>
+      <div class="tile"><span>กำไร %</span><b>${pct(c.total.margin)}</b></div>
+      <div class="tile"><span>ภาษีทั้งปี (ประมาณการ)</span><b>${fmt(t.expected)}</b></div>
+      <div class="tile"><span>ใช้เกณฑ์ VAT ไปแล้ว</span><b>${pct(t.vat.used)}</b></div>
+    </div>
+    <section class="card"><h3>สิ่งที่ควรรู้ตอนนี้</h3>
+      <div class="kv"><span>วิธีที่เสียภาษีน้อยกว่า</span><b>${bestText}</b></div>
+      <div class="kv"><span>ประหยัดภาษีได้</span><b>${fmt(t.save)} บาท</b></div>
+      <div class="kv"><span>รายจ่ายที่ไม่มีเอกสาร</span><b>${fmt(t.noDoc)} บาท</b></div>
+      <div class="kv"><span>เดือน/ช่องทางที่เงินโอนเข้าไม่ตรง</span><b>${c.mismatch}</b></div>
+      <div class="status ${t.vat.cls}">VAT: ${esc(t.vat.text)}</div></section>
+    <section class="card"><h3>ยอดขายและกำไรรายเดือน</h3>
+      ${barsHtml(c)}
+      <div class="tblwrap" style="margin-top:12px"><table class="sum">
+        <tr><th>เดือน</th><th>ยอดขาย</th><th>รายจ่าย</th><th>กำไร</th></tr>
+        ${c.months.map(x => `<tr><td>${esc(x.short)}</td><td>${fmt(x.sales)}</td><td>${fmt(x.plat + x.other)}</td><td class="${x.profit < 0 ? "neg" : ""}">${fmt(x.profit)}</td></tr>`).join("")}
+        <tr class="strong"><td>รวม</td><td>${fmt(c.total.sales)}</td><td>${fmt(c.total.plat + c.total.other)}</td><td>${fmt(c.total.profit)}</td></tr>
+      </table></div></section>
+    ${breakdownHtml(c)}
+    <button type="button" class="btn block" data-view="tax">ดูภาษีทั้งปี</button>`;
+}
+
+function taxResultHtml(t) {
+  const flatOk = state.tax.flatOk;
+  const r = (lab, k, strong) => `<tr class="${strong ? "strong" : ""}"><td>${lab}</td><td>${flatOk ? fmt(t.flat[k]) : "-"}</td><td>${fmt(t.actual[k])}</td></tr>`;
+  const verdict = t.best === "none" ? `<div class="status">ยังไม่มียอดขายในปีภาษีนี้</div>`
+    : (flatOk && t.flat.tax === t.actual.tax) ? `<div class="status good">สองวิธีเสียภาษีเท่ากัน</div>`
+    : `<div class="status good">วิธีที่เสียภาษีน้อยกว่า: ${t.best === "flat" ? "หักเหมา 60%" : "หักตามจริง"}${flatOk ? "" : " (กิจการนี้ใช้เหมาไม่ได้)"}</div>`;
+  const due = t.expected - t.paid;
+  return `${verdict}
+    <div class="kv big"><span>ภาษีที่คาดว่าต้องเสียทั้งปี</span><b>${fmt(t.expected)} บาท</b></div>
+    <div class="kv"><span>ประหยัดได้เมื่อเทียบกับอีกวิธี</span><b>${fmt(t.save)} บาท</b></div>
+    <div class="kv"><span>${due < 0 ? "ขอคืนได้" : "ต้องชำระเพิ่มหลังหักที่จ่ายไว้แล้ว"}</span><b>${fmt(Math.abs(due))} บาท</b></div>
+    <div class="kv"><span>ภาษีคิดเป็นของกำไรจริง</span><b>${pct(t.pctOfProfit)}</b></div>
+    <div class="kv"><span>ต้องยื่นแบบ ภ.ง.ด.90 หรือไม่</span><b>${t.mustFile ? "ต้องยื่น" : "ยอดขายยังไม่ถึงเกณฑ์"}</b></div>
+    <div class="tblwrap" style="margin-top:12px"><table class="sum cmp">
+      <tr><th>รายการ</th><th>หักเหมา 60%</th><th>หักตามจริง</th></tr>
+      <tr><td>ยอดขายทั้งปี</td><td>${flatOk ? fmt(t.sales) : "-"}</td><td>${fmt(t.sales)}</td></tr>
+      ${r("หัก ค่าใช้จ่าย", "expense")}${r("เงินได้หลังหักค่าใช้จ่าย (รวมเงินเดือน)", "total")}
+      <tr><td>หัก ค่าลดหย่อน</td><td>${flatOk ? fmt(t.allowance) : "-"}</td><td>${fmt(t.allowance)}</td></tr>
+      ${r("หัก เงินบริจาค", "don")}${r("เงินได้สุทธิ", "net", true)}${r("ภาษีวิธีที่ 1 (อัตราก้าวหน้า)", "prog")}${r("ภาษีวิธีที่ 2 (0.5% ของยอดขาย)", "alt")}${r("ภาษีทั้งปี", "tax", true)}
+    </table></div>
+    <p class="muted">ภาษีวิธีที่ 2 ใช้เมื่อเกิน 5,000 บาท และมากกว่าวิธีที่ 1 หักตามจริงใช้ได้เฉพาะรายจ่ายที่มีเอกสาร ค่าที่แพลตฟอร์มหักนับเป็นรายจ่ายที่มีเอกสาร ให้ดาวน์โหลดใบเสร็จหรือใบกำกับภาษีจากแพลตฟอร์มเก็บไว้</p>`;
+}
+function halfHtml(t) {
+  const h = t.half, flatOk = state.tax.flatOk;
+  return `<div class="kv"><span>ยอดขาย ม.ค.–มิ.ย.</span><b>${fmt(h.sales)}</b></div>
+    <div class="kv"><span>รายจ่ายที่มีเอกสาร ม.ค.–มิ.ย.</span><b>${fmt(h.doc)}</b></div>
+    <div class="kv"><span>ภาษีครึ่งปี หักเหมา 60%</span><b>${flatOk ? fmt(h.flat.tax) : "-"}</b></div>
+    <div class="kv"><span>ภาษีครึ่งปี หักตามจริง</span><b>${fmt(h.actual.tax)}</b></div>
+    <div class="kv big"><span>ภาษีครึ่งปีที่คาดว่าต้องจ่าย</span><b>${fmt(h.expected)} บาท</b></div>
+    <div class="kv"><span>ต้องยื่นแบบ ภ.ง.ด.94 หรือไม่</span><b>${h.mustFile ? "ต้องยื่น" : "ยอดขายครึ่งปียังไม่ถึงเกณฑ์"}</b></div>`;
+}
+function vatHtml(t) {
+  const v = t.vat;
+  return `<div class="kv"><span>ยอดขายสะสมทั้งปี</span><b>${fmt(t.sales)}</b></div>
+    <div class="kv big"><span>ใช้เกณฑ์ 1.8 ล้านบาทไปแล้ว</span><b>${pct(v.used)}</b></div>
+    <div class="kv"><span>เหลืออีก</span><b>${fmt(v.left)} บาท</b></div>
+    <div class="kv"><span>ยอดขายเฉลี่ยต่อเดือน</span><b>${fmt(v.avg)}</b></div>
+    <div class="kv"><span>อีกกี่เดือนจะถึงเกณฑ์ ถ้าขายได้เท่าเดิม</span><b>${v.monthsTo == null ? "-" : v.monthsTo}</b></div>
+    <div class="kv"><span>เดือนที่ยอดสะสมเกินเกณฑ์</span><b>${v.cross || "ยังไม่เกิน"}</b></div>
+    <div class="status ${v.cls}">${esc(v.text)}</div>`;
+}
+function viewTax(c) {
+  const t = computeTax(state, c), x = state.tax;
+  const ti = (k, lab, hint) => `<label class="f">${lab}${hint ? `<small>${hint}</small>` : ""}${numIn(`data-tax="${k}"`, x[k], "sm")}</label>`;
+  const anyAllow = ALLOW.some(([k]) => x.allow[k] !== "") || x.donation !== "";
+  return `<h2>ภาษีปีภาษี ${state.taxYear}</h2>
+    <p class="hint">ยอดขายและรายจ่ายดึงจากที่กรอกไว้ทั้งปี กรอกเพิ่มเฉพาะข้อมูลของคุณ คำนวณด้วยอัตราและเกณฑ์ของปีภาษี 2569 เป็นการประมาณการเพื่อวางแผน ตรวจกับกรมสรรพากรก่อนยื่นจริง</p>
+    <section class="card" id="taxres"><h3>ภาษีทั้งปี (ภ.ง.ด.90)</h3><div id="taxout">${taxResultHtml(t)}</div></section>
+    <section class="card stack"><h3>ข้อมูลของคุณ</h3>
+      <label class="check"><input type="checkbox" data-taxb="married" ${x.married ? "checked" : ""}> มีคู่สมรส</label>
+      <label class="check"><input type="checkbox" data-taxb="flatOk" ${x.flatOk ? "checked" : ""}> กิจการใช้หักเหมา 60% ได้ (ซื้อมาขายไป = ได้)</label>
+      ${ti("salary", "เงินเดือนทั้งปี ถ้ามีงานประจำ", "ดูจากหนังสือรับรอง 50 ทวิ")}
+      ${ti("wht", "ภาษีที่ถูกหัก ณ ที่จ่ายจากเงินเดือน", "")}
+      ${ti("pnd94", "ภาษีที่จ่ายแล้วตาม ภ.ง.ด.94", "ถ้ายื่นและจ่ายไปแล้วช่วง ก.ค.–ก.ย.")}
+      <details class="box" ${anyAllow ? "open" : ""}><summary>ค่าลดหย่อน (กรอกเฉพาะที่มี)</summary>
+        <p class="muted">ค่าลดหย่อนส่วนตัว 60,000 บาท แอปใส่ให้แล้ว</p>
+        <div class="stack" style="margin-top:8px">
+        ${ALLOW.map(([k, lab, hint]) => `<label class="f">${lab}<small>${hint}</small>${numIn(`data-allow="${k}"`, x.allow[k], "sm")}</label>`).join("")}
+        ${ti("donation", "เงินบริจาค", "แอปหักให้ไม่เกิน 10% ของเงินได้หลังหักค่าใช้จ่ายและค่าลดหย่อน")}
+        </div></details></section>
+    <section class="card"><h3>ภาษีครึ่งปี (ภ.ง.ด.94) ยื่น 1 ก.ค.–30 ก.ย.</h3>
+      <div id="halfout">${halfHtml(t)}</div>
+      <div style="margin-top:10px">${ti("halfOther", "ค่าลดหย่อนอื่นที่ใช้ได้ในรอบครึ่งปี", "ค่าลดหย่อนส่วนตัวครึ่งปี 30,000 บาท แอปใส่ให้แล้ว เช่น คู่สมรส 30,000 บุตร 15,000")}</div></section>
+    <section class="card"><h3>เรดาร์ VAT</h3><div id="vatout">${vatHtml(t)}</div></section>`;
+}
+
+function viewLocked(c) {
+  const sales = c.year, doc = c.total.sales ? c.total.doc / c.total.sales * sales : 0;
+  const a = taxOneWay(sales, sales * TAX.flatRate, 0, TAX.personal, 0).tax, b = taxOneWay(sales, doc, 0, TAX.personal, 0).tax;
+  const teaser = c.total.sales ? `<section class="card"><h3>ถ้าขายได้เท่านี้ทั้งปี</h3>
+      <p class="muted">ประมาณคร่าว ๆ จากข้อมูล 3 เดือนของคุณ คิดเฉพาะค่าลดหย่อนส่วนตัว</p>
+      <div class="kv"><span>ภาษีทั้งปี ถ้าหักเหมา 60%</span><b>${fmt(a)} บาท</b></div>
+      <div class="kv"><span>ภาษีทั้งปี ถ้าหักตามจริง</span><b>${fmt(b)} บาท</b></div>
+      <div class="kv big"><span>เลือกวิธีถูก ประหยัดได้</span><b>${fmt(Math.abs(a - b))} บาท</b></div></section>` : "";
+  return `<h2>ชุดเต็ม: ภาษีทั้งปี</h2>
+    <p class="hint">รุ่นทดลองดูกำไรได้ 3 เดือน ชุดเต็มจดได้ทั้งปีและคิดภาษีให้</p>
+    ${teaser}
+    <section class="card"><h3>ชุดเต็มมีอะไรเพิ่ม</h3>
+      <ul class="plain">
+        <li>จดยอดขายและรายจ่ายได้ครบ 12 เดือน ทุกปีภาษี</li>
+        <li>เทียบภาษีหักเหมา 60% กับหักตามจริง พร้อมค่าลดหย่อนของคุณ</li>
+        <li>ประมาณการ ภ.ง.ด.94 ครึ่งปี และ ภ.ง.ด.90 ทั้งปี</li>
+        <li>เรดาร์ VAT บอกเดือนที่ยอดสะสมจะเกิน 1.8 ล้านบาท</li>
+        <li>ตั้งราคาขายไม่ให้ขาดทุน และปฏิทินภาษี</li>
+      </ul>
+      <div class="out"><span>จ่ายครั้งเดียว ไม่มีรายเดือน</span><b>${SHOP.fullPrice} บาท</b></div>
+      <a class="btn block" style="margin-top:12px" href="${SHOP.lineUrl}" rel="noopener">สั่งซื้อทาง LINE</a>
+      <p class="muted">เพิ่มเพื่อน LINE ของร้านแล้วพิมพ์ สั่งซื้อ ร้านจะส่งรหัสปลดล็อกให้หลังชำระเงิน ข้อมูลที่กรอกไว้ในรุ่นทดลองใช้ต่อได้ทันที</p></section>
+    <form class="card" id="unlockform" autocomplete="off"><h3>มีรหัสปลดล็อกแล้ว</h3>
+      <label class="f">รหัสปลดล็อก<input class="cellin text" name="code" maxlength="20" placeholder="เช่น KC-XXXX-XXXX" autocapitalize="characters" required></label>
+      <button class="btn block" style="margin-top:12px">ปลดล็อกชุดเต็ม</button>
+      <p class="muted" role="status">${esc(unlockMsg)}</p></form>`;
+}
+
+function viewPrice() {
+  const items = state.products.map(p => {
+    const r = priceCalc(p, state);
+    const cls = !r ? "na" : r.result === "ผ่าน" ? "ok" : r.result === "ขาดทุน" ? "no" : "warn";
+    return `<div class="prod" data-prod="${p.id}">
+      <div class="head"><b>${esc(p.name || "สินค้า")}</b><button type="button" class="del" data-delprod="${p.id}" aria-label="ลบ ${esc(p.name || "สินค้า")}">ลบ</button></div>
+      <div class="formgrid" style="margin-top:6px">
+        <label class="f wide">ช่องทางขาย<select class="cellin" data-prod-f="${p.id}:ch">${state.channels.map((c, i) => `<option value="${i}"${i === p.ch ? " selected" : ""}>${esc(c.name)} (หัก ${c.fee}%)</option>`).join("")}</select></label>
+        <label class="f">ต้นทุนต่อชิ้น${numIn(`data-prod-f="${p.id}:cost"`, p.cost, "sm")}</label>
+        <label class="f">ค่าแพ็กและอื่นๆ ต่อชิ้น${numIn(`data-prod-f="${p.id}:pack"`, p.pack, "sm")}</label>
+        <label class="f wide">ราคาขาย${numIn(`data-prod-f="${p.id}:price"`, p.price)}</label>
+      </div>
+      <div data-prodout="${p.id}">${priceOut(r, cls)}</div></div>`;
+  }).join("");
+  return `<button type="button" class="linkbtn" data-view="more">กลับไปหน้าเพิ่มเติม</button>
+    <h2>ตั้งราคาขายไม่ให้ขาดทุน</h2>
+    <p class="hint">ใส่ต้นทุนและราคาขาย แอปหักค่าธรรมเนียมตามช่องทาง แล้วบอกกำไรต่อชิ้น ราคาคุ้มทุน และราคาที่ได้กำไรตามเป้า ${state.targetMargin}% แก้อัตราค่าธรรมเนียมและเป้ากำไรได้ที่หน้าเพิ่มเติม</p>
+    <section class="card"><h3>สินค้าของคุณ</h3>
+      ${items || `<p class="muted">ยังไม่มีสินค้า เพิ่มจากช่องด้านล่าง</p>`}</section>
+    <form class="card" id="prodform" autocomplete="off"><h3>เพิ่มสินค้า</h3>
+      <label class="f">ชื่อสินค้า<input class="cellin text" name="name" maxlength="50" placeholder="เช่น เสื้อยืดคอกลม" required></label>
+      <button class="btn block" style="margin-top:12px">เพิ่มสินค้า</button></form>
+    <p class="muted">ค่าธรรมเนียมจริงขึ้นกับหมวดสินค้า โปรแกรมที่เข้าร่วม และ VAT ของค่าธรรมเนียม ให้ใส่อัตรารวมที่ร้านคุณถูกหักจริง</p>`;
+}
+function priceOut(r, cls) {
+  if (!r) return `<p class="muted">ใส่ต้นทุนและราคาขายเพื่อดูผล</p>`;
+  return `<div class="kv"><span>ค่าธรรมเนียม ${pct(r.fee)}</span><b>${fmt2(r.feeBaht)}</b></div>
+    <div class="kv big"><span>กำไรต่อชิ้น <span class="badge ${cls}">${r.result}</span></span><b class="${r.profit < 0 ? "neg" : ""}">${fmt2(r.profit)}</b></div>
+    <div class="kv"><span>กำไร %</span><b>${pct(r.margin)}</b></div>
+    <div class="kv"><span>ราคาคุ้มทุน</span><b>${fmt2(r.breakeven)}</b></div>
+    <div class="kv"><span>ราคาที่ได้กำไรตามเป้า</span><b>${fmt2(r.targetPrice)}</b></div>`;
+}
+
+function viewCal() {
+  const ce = state.taxYear - 543, today = new Date(); today.setHours(0, 0, 0, 0);
+  const d = (y, m, day) => new Date(y, m - 1, day);
+  const show = x => pad2(x.getDate()) + "/" + pad2(x.getMonth() + 1) + "/" + (x.getFullYear() + 543);
+  const left = e => { const n = Math.round((e - today) / 86400000); return n < 0 ? `<span class="badge na">เลยกำหนดแล้ว</span>` : `<span class="badge ${n <= 30 ? "warn" : "ok"}">เหลือ ${n} วัน</span>`; };
+  const items = [
+    ["ยื่น ภ.ง.ด.94 (ภาษีครึ่งปี ยอดขาย ม.ค.–มิ.ย.)", d(ce, 7, 1), d(ce, 9, 30), "ยื่นเมื่อยอดขายครึ่งปีเกินเกณฑ์ แม้ไม่มีภาษีต้องจ่าย"],
+    ["ยื่น ภ.ง.ด.90 (ภาษีทั้งปี)", d(ce + 1, 1, 1), d(ce + 1, 3, 31), "นำภาษีที่จ่ายตาม ภ.ง.ด.94 มาหักออกได้"],
+    ["ยื่นจดทะเบียน VAT (ภ.พ.01)", null, null, "ภายใน 30 วันนับจากวันที่รายรับเกิน 1.8 ล้านบาทในปีนั้น"],
+    ["ยื่น ภ.พ.30 (เฉพาะผู้ที่จด VAT แล้ว)", null, null, "ทุกเดือน ภายในวันที่ 15 ของเดือนถัดไป"],
+    ["จดรายงานเงินสดรับ-จ่าย", null, null, "บุคคลธรรมดาที่มีเงินได้จากการค้าต้องจัดทำและเก็บไว้พร้อมเอกสารประกอบ"]];
+  return `<button type="button" class="linkbtn" data-view="more">กลับไปหน้าเพิ่มเติม</button>
+    <h2>ปฏิทินภาษี ปีภาษี ${state.taxYear}</h2>
+    <p class="hint">ช่วงยื่นแบบออนไลน์มักได้ขยายเวลา ให้ตรวจประกาศกรมสรรพากรของปีนั้น</p>
+    ${items.map(([name, s, e, note]) => `<section class="card"><h3>${name}</h3>
+      ${e ? `<div class="kv"><span>${show(s)} ถึง ${show(e)}</span><b>${left(e)}</b></div>` : ""}
+      <p class="muted">${note}</p></section>`).join("")}`;
+}
+
+function viewMore() {
+  const lockTag = full ? "" : ` <span class="badge full">ชุดเต็ม</span>`;
+  return `<h2>เพิ่มเติม</h2>
+    <div style="margin-top:12px">
+      <button type="button" class="navrow" data-view="${full ? "price" : "tax"}"><span>ตั้งราคาขายไม่ให้ขาดทุน${lockTag}<small>กำไรต่อชิ้น ราคาคุ้มทุน ราคาตามเป้า</small></span><span aria-hidden="true">›</span></button>
+      <button type="button" class="navrow" data-view="${full ? "cal" : "tax"}"><span>ปฏิทินภาษี${lockTag}<small>วันครบกำหนดยื่นแบบ</small></span><span aria-hidden="true">›</span></button>
+    </div>
     <section class="card"><h3>ร้านและช่วงเวลา</h3>
       <div class="formgrid">
         <label class="f wide">ชื่อร้าน<input class="cellin text" data-set="shop" maxlength="40" value="${esc(state.shop)}"></label>
-        <label class="f">เริ่มจดเดือน<select class="cellin" data-set="startMonth">${monthOptions(state.startMonth)}</select></label>
-        <label class="f">ปี พ.ศ.<input class="cellin" data-set="yearBE" type="number" inputmode="numeric" min="2560" max="2600" value="${state.yearBE}"></label>
+        ${full ? `<label class="f wide">ปีภาษี (พ.ศ.)<select class="cellin" data-set="taxYear">${yearChoices().map(y => `<option${y === state.taxYear ? " selected" : ""}>${y}</option>`).join("")}</select></label>`
+          : `<label class="f">เริ่มจดเดือน<select class="cellin" data-set="startMonth">${monthOptions(state.startMonth)}</select></label>
+        <label class="f">ปี พ.ศ.<input class="cellin" data-set="yearBE" type="number" inputmode="numeric" min="2560" max="2600" value="${state.yearBE}"></label>`}
       </div>
-      <p class="muted">รุ่นทดลองใช้ได้ 3 เดือนติดกัน นับจากเดือนที่เริ่ม</p></section>
+      <p class="muted">${full ? "ชุดเต็มจดได้ครบ 12 เดือนของปีภาษีที่เลือก เปลี่ยนปีได้ ข้อมูลของแต่ละปีแยกกัน" : "รุ่นทดลองใช้ได้ 3 เดือนติดกัน นับจากเดือนที่เริ่ม"}</p></section>
     <section class="card"><h3>ช่องทางขาย</h3>
-      <p class="muted">ติ๊กช่องทางที่คุณขาย และแก้ชื่อได้</p>
+      <p class="muted">ติ๊กช่องทางที่คุณขาย แก้ชื่อได้ ช่องขวาคือค่าธรรมเนียมรวมโดยประมาณ (%) ใช้ในหน้าตั้งราคา</p>
       ${state.channels.map((c, i) => `<div class="check"><input type="checkbox" data-chon="${i}" ${c.on ? "checked" : ""} aria-label="ใช้ช่องทาง ${esc(c.name)}">
-        <input class="cellin text" data-chname="${i}" maxlength="30" value="${esc(c.name)}" aria-label="ชื่อช่องทางที่ ${i + 1}"></div>`).join("")}</section>
+        <input class="cellin text" data-chname="${i}" maxlength="30" value="${esc(c.name)}" aria-label="ชื่อช่องทางที่ ${i + 1}">
+        <input class="cellin sm fee" type="number" inputmode="decimal" min="0" max="99" step="any" data-chfee="${i}" value="${c.fee}" aria-label="ค่าธรรมเนียมของ ${esc(c.name)} เป็นเปอร์เซ็นต์"></div>`).join("")}
+      <label class="f" style="margin-top:12px">เป้ากำไรขั้นต่ำต่อชิ้น (%)<input class="cellin sm" type="number" inputmode="decimal" min="0" max="90" step="any" data-set="targetMargin" value="${state.targetMargin}"></label></section>
     <section class="card stack"><h3>สำรองข้อมูล</h3>
       <p class="muted">ข้อมูลเก็บในเครื่องนี้เท่านั้น ร้านมองไม่เห็น ถ้าเปลี่ยนมือถือหรือล้างข้อมูลเบราว์เซอร์ ข้อมูลจะหาย ควรสำรองไว้เป็นระยะ</p>
       <button type="button" class="btn ghost block" id="backup">บันทึกไฟล์สำรอง</button>
       <label class="btn ghost block" for="restore">กู้คืนจากไฟล์สำรอง</label>
       <input type="file" id="restore" accept="application/json,.json" hidden>
       <p class="muted" id="bkmsg" role="status"></p></section>
+    <section class="card stack"><h3>ชุดเต็ม</h3>
+      ${full ? `<p><span class="badge ok">ปลดล็อกแล้ว</span></p><p class="muted">เปลี่ยนเครื่องให้กู้คืนจากไฟล์สำรอง หรือใส่รหัสเดิมอีกครั้ง</p>`
+        : `<p class="muted">ยังเป็นรุ่นทดลอง</p><button type="button" class="btn ghost block" data-view="tax">ดูชุดเต็มหรือใส่รหัสปลดล็อก</button>`}</section>
     <section class="card stack"><h3>ช่วยเหลือ</h3>
       <a class="btn ghost block" href="${SHOP.lineUrl}" rel="noopener">ถามร้านทาง LINE</a>
       <p class="muted">เพิ่มแอปไว้ที่หน้าจอหลัก: เปิดเมนูของเบราว์เซอร์ แล้วเลือก เพิ่มไปยังหน้าจอหลัก</p>
@@ -402,32 +745,52 @@ function renderWelcome() {
 
 /* ---------- การทำงาน ---------- */
 function refreshLive() {
-  const c = computeAll(state);
+  const c = computeAll(state, activeKeys());
   const pb = document.getElementById("pbar"); if (pb) pb.innerHTML = profitBar(c);
   if (view === "sales") c.months[month].ch.forEach(r => {
     const e = document.querySelector(`[data-exp="${r.i}"]`); if (e) e.textContent = r.has ? fmt(r.expected) : "-";
     const k = document.querySelector(`[data-chk="${r.i}"]`); if (k) k.innerHTML = checkBadge(r);
   });
+  if (view === "tax" && full) {
+    const t = computeTax(state, c);
+    const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+    set("taxout", taxResultHtml(t)); set("halfout", halfHtml(t)); set("vatout", vatHtml(t));
+  }
 }
 root.addEventListener("input", e => {
-  const t = e.target;
-  if (t.dataset.sale) {
-    const [i, k] = t.dataset.sale.split(":");
-    state.sales[month][Number(i)][k] = clean(t.value);
+  const t = e.target, d = t.dataset;
+  if (d.sale) {
+    const [i, k] = d.sale.split(":"), key = activeKeys()[month];
+    if (!state.sales[key]) state.sales[key] = [0, 1, 2, 3, 4, 5].map(blankRow);
+    state.sales[key][Number(i)][k] = clean(t.value);
     save(); refreshLive();
-  } else if (t.dataset.set === "shop") { state.shop = t.value.slice(0, 40); save(); }
-  else if (t.dataset.chname) { state.channels[Number(t.dataset.chname)].name = t.value.slice(0, 30) || DEFAULT_CHANNELS[Number(t.dataset.chname)].name; save(); }
+  } else if (d.tax) { state.tax[d.tax] = clean(t.value); save(); refreshLive(); }
+  else if (d.allow) { state.tax.allow[d.allow] = clean(t.value); save(); refreshLive(); }
+  else if (d.prodF) {
+    const [id, k] = d.prodF.split(":"), p = state.products.find(x => x.id === Number(id));
+    if (!p || k === "ch") return;
+    p[k] = clean(t.value); save();
+    const r = priceCalc(p, state), out = document.querySelector(`[data-prodout="${p.id}"]`);
+    if (out) out.innerHTML = priceOut(r, !r ? "na" : r.result === "ผ่าน" ? "ok" : r.result === "ขาดทุน" ? "no" : "warn");
+  }
+  else if (d.set === "shop") { state.shop = t.value.slice(0, 40); save(); }
+  else if (d.chname) { state.channels[Number(d.chname)].name = t.value.slice(0, 30) || DEFAULT_CHANNELS[Number(d.chname)].name; save(); }
+  else if (d.chfee) { state.channels[Number(d.chfee)].fee = Math.min(99, n0(clean(t.value))); save(); }
+  else if (d.set === "targetMargin") { state.targetMargin = Math.min(90, n0(clean(t.value))); save(); }
 });
 root.addEventListener("change", e => {
-  const t = e.target;
-  if (t.dataset.set === "startMonth") { state.startMonth = Number(t.value); save(); render(); }
-  else if (t.dataset.set === "yearBE") { const y = parseInt(t.value, 10); if (y >= 2560 && y <= 2600) { state.yearBE = y; save(); render(); } }
-  else if (t.dataset.set === "shop") { render(); }
-  else if (t.dataset.chon) { state.channels[Number(t.dataset.chon)].on = t.checked; save(); }
+  const t = e.target, d = t.dataset;
+  if (d.set === "startMonth") { state.startMonth = Number(t.value); save(); render(); }
+  else if (d.set === "yearBE") { const y = parseInt(t.value, 10); if (y >= 2560 && y <= 2600) { state.yearBE = y; save(); render(); } }
+  else if (d.set === "taxYear") { state.taxYear = Number(t.value); save(); render(); }
+  else if (d.set === "shop") { render(); }
+  else if (d.chon) { state.channels[Number(d.chon)].on = t.checked; save(); }
+  else if (d.taxb) { state.tax[d.taxb] = t.checked; save(); refreshLive(); }
+  else if (d.prodF && d.prodF.endsWith(":ch")) { const p = state.products.find(x => x.id === Number(d.prodF.split(":")[0])); if (p) { p.ch = Number(t.value); save(); render(); } }
   else if (t.id === "restore" && t.files && t.files[0]) {
     const fr = new FileReader();
-    fr.onload = () => {
-      try { const d = normalize(JSON.parse(String(fr.result))); d.started = true; state = d; save(); view = "sum"; render(); }
+    fr.onload = async () => {
+      try { const data = normalize(JSON.parse(String(fr.result))); data.started = true; state = data; save(); full = await verifyCode(state.code); view = "sum"; month = 0; render(); }
       catch (err) { const m = document.getElementById("bkmsg"); if (m) m.textContent = "ไฟล์นี้ใช้กู้คืนไม่ได้ ให้เลือกไฟล์สำรองที่บันทึกจากแอปนี้"; }
     };
     fr.readAsText(t.files[0]);
@@ -438,7 +801,8 @@ root.addEventListener("click", e => {
   if (b.dataset.view) { view = b.dataset.view; render(); window.scrollTo(0, 0); }
   else if (b.dataset.month) { month = Number(b.dataset.month); render(); }
   else if (b.dataset.del) { state.expenses = state.expenses.filter(x => x.id !== Number(b.dataset.del)); save(); render(); }
-  else if (b.id === "demo") { state = demoState(); save(); view = "sum"; month = 0; render(); window.scrollTo(0, 0); }
+  else if (b.dataset.delprod) { state.products = state.products.filter(x => x.id !== Number(b.dataset.delprod)); save(); render(); }
+  else if (b.id === "demo") { state = demoState(); save(); full = false; view = "sum"; month = 0; render(); window.scrollTo(0, 0); }
   else if (b.id === "backup") {
     const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -447,10 +811,10 @@ root.addEventListener("click", e => {
     const m = document.getElementById("bkmsg"); if (m) m.textContent = "บันทึกไฟล์สำรองแล้ว เก็บไฟล์นี้ไว้ในที่ปลอดภัย";
   }
   else if (b.id === "reset") {
-    if (confirm("ลบข้อมูลทั้งหมดในเครื่องนี้ใช่ไหม ลบแล้วกู้คืนไม่ได้ ถ้ายังไม่ได้สำรองข้อมูล")) { localStorage.removeItem(KEY); state = blankState(); view = "sales"; month = 0; render(); }
+    if (confirm("ลบข้อมูลทั้งหมดในเครื่องนี้ใช่ไหม ลบแล้วกู้คืนไม่ได้ ถ้ายังไม่ได้สำรองข้อมูล")) { localStorage.removeItem(KEY); state = blankState(); full = false; view = "sales"; month = 0; render(); }
   }
 });
-root.addEventListener("submit", e => {
+root.addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, d = new FormData(f);
   if (f.id === "startform") {
@@ -459,12 +823,27 @@ root.addEventListener("submit", e => {
   } else if (f.id === "expform") {
     const amt = Number(d.get("amt"));
     if (!(amt >= 0) || !String(d.get("name")).trim()) return;
-    state.expenses.push({ id: state.nextId++, m: month, name: String(d.get("name")).trim().slice(0, 60), cat: String(d.get("cat")), amt, doc: d.get("doc") === "on" });
+    state.expenses.push({ id: state.nextId++, k: activeKeys()[month], name: String(d.get("name")).trim().slice(0, 60), cat: String(d.get("cat")), amt, doc: d.get("doc") === "on" });
     save(); render();
     const first = document.querySelector('#expform [name="name"]'); if (first) first.focus();
+  } else if (f.id === "prodform") {
+    state.products.push({ id: state.nextId++, name: String(d.get("name")).trim().slice(0, 50), ch: 0, cost: "", pack: "", price: "" });
+    save(); render();
+  } else if (f.id === "unlockform") {
+    const code = String(d.get("code") || "");
+    if (await verifyCode(code)) {
+      state.code = normCode(code);
+      /* เปิดปีภาษีที่มีข้อมูลรุ่นทดลองอยู่ */
+      const tk = trialKeys(state), want = tk[month] || tk[0];
+      state.taxYear = Number(want.slice(0, 4));
+      save(); full = true; unlockMsg = ""; month = Number(want.slice(5)) - 1; view = "tax"; render(); window.scrollTo(0, 0);
+    } else { unlockMsg = "รหัสไม่ถูกต้อง ตรวจตัวอักษรอีกครั้ง หรือถามร้านทาง LINE"; render(); }
   }
 });
-render();
+(async () => {
+  render();
+  if (state.code && await verifyCode(state.code)) { full = true; const m = new Date().getMonth(); month = state.taxYear === nowBE() ? m : 0; render(); }
+})();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
