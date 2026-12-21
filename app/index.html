@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>กำไรชัด | บัญชีร้านออนไลน์ รุ่นทดลอง 3 เดือน</title>
+<meta name="description" content="แอปจดยอดขายและรายจ่ายร้านออนไลน์ รู้กำไรจริงรายเดือน ใช้ฟรี 3 เดือน ข้อมูลเก็บในเครื่องของคุณ">
+<meta name="theme-color" content="#1F4E5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="กำไรชัด">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#FBFCFA; --ink:#17333D; --teal:#1F4E5F; --cell:#FFF6CC; --cell-edge:#E3CC6B;
+    --grid:#C9D3D8; --soft:#E8F1F3; --good:#1B7F4B; --bad:#B5362A; --warn:#B36B00; --muted:#5C6B73;
+    --display:"Bai Jamjuree","Sarabun",sans-serif; --body:"Sarabun","Tahoma",sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.55; }
+  button, input, select { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  :focus-visible { outline:3px solid #E08E0B; outline-offset:2px; }
+  h1,h2,h3 { font-family:var(--display); margin:0; line-height:1.3; }
+  h1 { font-size:1.5rem; font-weight:700; }
+  h2 { font-size:1.2rem; font-weight:600; }
+  h3 { font-size:1.05rem; font-weight:600; }
+  p { margin:8px 0 0; }
+  .num { font-variant-numeric:tabular-nums; }
+  .muted { color:var(--muted); font-size:.92rem; }
+
+  .app { max-width:560px; margin:0 auto; min-height:100vh; padding-bottom:150px; }
+  .top { position:sticky; top:0; z-index:5; background:var(--teal); color:#fff; padding:12px 16px 10px; }
+  .top .shop { font-family:var(--display); font-weight:600; font-size:1.05rem; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .top .shop span:last-child { font-family:var(--body); font-weight:400; font-size:.85rem; opacity:.85; white-space:nowrap; }
+  .months { display:flex; gap:6px; margin-top:10px; }
+  .months button { flex:1; border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff; border-radius:4px; padding:7px 4px; font-family:var(--display); font-weight:500; font-size:.95rem; }
+  .months button[aria-pressed="true"] { background:#fff; color:var(--teal); font-weight:700; border-color:#fff; }
+  main { padding:18px 16px 0; }
+  .hint { margin:6px 0 16px; color:var(--muted); font-size:.95rem; }
+
+  .card { background:#fff; border:1px solid var(--grid); padding:14px; margin-bottom:14px; }
+  .card h3 { margin-bottom:10px; }
+  label.f { display:block; font-size:.9rem; color:var(--muted); }
+  .cellin { display:block; width:100%; margin-top:3px; background:var(--cell); border:1px solid var(--cell-edge); border-radius:0; padding:10px 10px; font-size:1.15rem; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; appearance:textfield; -moz-appearance:textfield; }
+  .cellin::-webkit-outer-spin-button, .cellin::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+  .cellin.text { text-align:left; font-weight:500; font-size:1.05rem; }
+  .row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+  .row3 .cellin { font-size:1rem; padding:8px; }
+  .out { display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; padding-top:10px; border-top:1px solid var(--soft); }
+  .out b { font-family:var(--display); font-size:1.15rem; }
+  .linkbtn { background:none; border:0; padding:6px 0; color:var(--teal); text-decoration:underline; font-size:.92rem; }
+  .badge { display:inline-block; font-family:var(--display); font-weight:600; font-size:.85rem; padding:2px 10px; border-radius:3px; }
+  .badge.ok { background:#DDF0E5; color:var(--good); }
+  .badge.no { background:var(--bad); color:#fff; }
+  .badge.na { background:var(--soft); color:var(--muted); }
+
+  .btn { display:inline-block; font-family:var(--display); font-weight:600; border-radius:4px; padding:12px 18px; border:2px solid var(--teal); background:var(--teal); color:#fff; text-decoration:none; text-align:center; font-size:1rem; }
+  .btn.ghost { background:#fff; color:var(--teal); }
+  .btn.block { display:block; width:100%; }
+  .btn.small { padding:8px 12px; font-size:.92rem; }
+  .btn.danger { border-color:var(--bad); background:#fff; color:var(--bad); }
+
+  .list { list-style:none; margin:0; padding:0; }
+  .list li { display:grid; grid-template-columns:1fr auto auto; gap:8px; align-items:center; padding:10px 0; border-bottom:1px solid var(--soft); }
+  .list li .t { min-width:0; }
+  .list li .t b { display:block; overflow-wrap:anywhere; }
+  .list li .a { font-weight:700; font-variant-numeric:tabular-nums; }
+  .del { border:1px solid var(--grid); background:#fff; border-radius:4px; padding:4px 10px; color:var(--muted); font-size:.9rem; }
+  .formgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .formgrid .wide { grid-column:1 / -1; }
+  select.cellin { text-align:left; font-weight:500; font-size:1.05rem; appearance:auto; }
+  .check { display:flex; align-items:center; gap:8px; margin-top:6px; font-size:1rem; color:var(--ink); }
+  .check input[type="checkbox"] { flex:none; width:22px; height:22px; accent-color:var(--teal); }
+  .check .cellin { margin-top:0; flex:1; min-width:0; }
+
+  .tblwrap { overflow-x:auto; }
+  table.sum { width:100%; border-collapse:collapse; font-size:.84rem; }
+  table.sum th, table.sum td { border:1px solid var(--grid); padding:7px 4px; text-align:right; font-variant-numeric:tabular-nums; }
+  table.sum th:first-child, table.sum td:first-child { text-align:left; }
+  table.sum th { background:var(--soft); font-family:var(--display); font-weight:600; font-size:.82rem; }
+  table.sum tr.strong td { font-weight:700; background:var(--soft); }
+  .neg { color:var(--bad); }
+  .bars { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:end; height:150px; margin-top:8px; }
+  .bars .col { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:4px; }
+  .bars .pair { display:flex; align-items:flex-end; gap:5px; height:100%; width:100%; justify-content:center; }
+  .bars .b { width:38%; background:var(--teal); min-height:2px; }
+  .bars .b.p { background:#E08E0B; }
+  .bars .b.p.loss { background:var(--bad); }
+  .bars .lab { font-size:.85rem; color:var(--muted); }
+  .legend { display:flex; gap:16px; font-size:.85rem; color:var(--muted); margin-top:8px; }
+  .legend i { display:inline-block; width:12px; height:12px; margin-right:5px; vertical-align:-1px; }
+  .status { margin-top:10px; padding:10px 12px; font-family:var(--display); font-weight:600; background:var(--soft); }
+  .status.warn { background:#FCEBD0; color:#6B4200; }
+  .status.over { background:var(--bad); color:#fff; }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--soft); }
+  .kv b { font-variant-numeric:tabular-nums; }
+
+  .profitbar { position:fixed; left:0; right:0; bottom:calc(62px + env(safe-area-inset-bottom)); z-index:6; }
+  .profitbar .in { max-width:560px; margin:0 auto; background:var(--cell); border-top:2px solid var(--cell-edge); padding:8px 16px; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .profitbar b { font-family:var(--display); font-size:1.2rem; font-variant-numeric:tabular-nums; }
+  .profitbar .neg { color:var(--bad); }
+  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:7; background:#fff; border-top:1px solid var(--grid); padding-bottom:env(safe-area-inset-bottom); }
+  .tabs .in { max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); }
+  .tabs button { border:0; background:#fff; padding:9px 2px 10px; font-family:var(--display); font-weight:500; font-size:.85rem; color:var(--muted); border-top:3px solid transparent; }
+  .tabs button .n { display:block; font-weight:700; font-size:1.05rem; }
+  .tabs button[aria-current="page"] { color:var(--teal); border-top-color:var(--teal); font-weight:700; }
+
+  .welcome { padding:28px 20px 40px; max-width:560px; margin:0 auto; }
+  .welcome h1 { font-size:1.8rem; }
+  .welcome .card { margin-top:20px; }
+  .welcome .formgrid { margin-top:12px; }
+  .stack > * + * { margin-top:10px; }
+  .note { border-left:4px solid var(--cell-edge); background:#fff; padding:10px 12px; margin-top:14px; font-size:.95rem; }
+  [hidden] { display:none !important; }
+  @media (min-width:600px) { .app { border-left:1px solid var(--grid); border-right:1px solid var(--grid); } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+"use strict";
+const SHOP = { name: "กำไรชัด", lineUrl: "https://line.me/R/ti/p/%40130wzpcz", site: "https://shansatran.github.io/kamraichad/", fullPrice: 390 };
+const KEY = "kamraichad-trial-v1";
+const MONTHS = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const DEFAULT_CHANNELS = [
+  { name: "Shopee", on: true }, { name: "TikTok Shop", on: true }, { name: "Lazada", on: true },
+  { name: "LINE / Facebook", on: true }, { name: "หน้าร้าน", on: false }, { name: "อื่นๆ", on: false }];
+const CATS = ["ต้นทุนสินค้า", "ค่ากล่อง/ค่าแพ็ก", "ค่าจ้าง", "ค่าเช่า/น้ำ/ไฟ/เน็ต", "อื่นๆ"];
+const VAT_LIMIT = 1800000;
+
+/* ---------- ข้อมูล ---------- */
+function blankState() {
+  const now = new Date();
+  return { v: 1, started: false, shop: "", startMonth: now.getMonth() + 1, yearBE: now.getFullYear() + 543,
+           channels: DEFAULT_CHANNELS.map(c => ({ ...c })),
+           sales: [0, 1, 2].map(() => DEFAULT_CHANNELS.map(() => ({ s: "", f: "", sh: "", ad: "", pay: "" }))),
+           expenses: [], nextId: 1 };
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return blankState();
+    return normalize(JSON.parse(raw));
+  } catch (e) { return blankState(); }
+}
+function normalize(d) {
+  const b = blankState();
+  if (!d || typeof d !== "object") return b;
+  const s = { ...b, ...d };
+  s.channels = Array.isArray(d.channels) && d.channels.length === 6 ? d.channels.map((c, i) => ({ name: String(c.name || b.channels[i].name).slice(0, 30), on: !!c.on })) : b.channels;
+  s.sales = [0, 1, 2].map(m => b.channels.map((_, i) => {
+    const x = (d.sales && d.sales[m] && d.sales[m][i]) || {};
+    return { s: clean(x.s), f: clean(x.f), sh: clean(x.sh), ad: clean(x.ad), pay: clean(x.pay) };
+  }));
+  s.expenses = Array.isArray(d.expenses) ? d.expenses.filter(e => e && [0, 1, 2].includes(e.m)).map(e => ({
+    id: Number(e.id) || 0, m: e.m, name: String(e.name || "").slice(0, 60), cat: CATS.includes(e.cat) ? e.cat : "อื่นๆ", amt: Math.max(0, Number(e.amt) || 0), doc: !!e.doc })) : [];
+  s.nextId = Math.max(1, ...s.expenses.map(e => e.id + 1));
+  s.startMonth = Math.min(12, Math.max(1, parseInt(s.startMonth, 10) || 1));
+  s.yearBE = parseInt(s.yearBE, 10) || b.yearBE;
+  s.shop = String(s.shop || "").slice(0, 40);
+  s.started = !!s.started;
+  return s;
+}
+function clean(v) { if (v === "" || v == null) return ""; const n = Number(v); return isFinite(n) && n >= 0 ? n : ""; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+const n0 = v => (v === "" || v == null ? 0 : Number(v) || 0);
+
+/* ---------- คำนวณ (ใช้กฎเดียวกับไฟล์ Excel รุ่นทดลอง) ---------- */
+function monthLabel(st, m) {
+  const i = st.startMonth - 1 + m;
+  return MONTHS[i % 12] + " " + (st.yearBE + Math.floor(i / 12));
+}
+function computeAll(st) {
+  const months = [0, 1, 2].map(m => {
+    const ch = st.sales[m].map((x, i) => {
+      const has = x.s !== "";
+      const expected = n0(x.s) - n0(x.f) - n0(x.sh) - n0(x.ad);
+      const check = (!has || x.pay === "") ? "" : (Math.abs(n0(x.pay) - expected) <= 1 ? "ตรง" : "ไม่ตรง");
+      return { i, sales: n0(x.s), plat: n0(x.f) + n0(x.sh) + n0(x.ad), expected, has, check, diff: x.pay === "" ? 0 : n0(x.pay) - expected };
+    });
+    const sales = ch.reduce((a, c) => a + c.sales, 0);
+    const plat = ch.reduce((a, c) => a + c.plat, 0);
+    const exps = st.expenses.filter(e => e.m === m);
+    const other = exps.reduce((a, e) => a + e.amt, 0);
+    const profit = sales - plat - other;
+    return { label: monthLabel(st, m), ch, sales, plat, other, profit, margin: sales ? profit / sales : 0 };
+  });
+  const tot = k => months.reduce((a, x) => a + x[k], 0);
+  const total = { sales: tot("sales"), plat: tot("plat"), other: tot("other"), profit: tot("profit") };
+  total.margin = total.sales ? total.profit / total.sales : 0;
+  const byChannel = st.channels.map((c, i) => ({ name: c.name, on: c.on, sales: months.reduce((a, x) => a + x.ch[i].sales, 0) }));
+  const byCat = CATS.map(cat => ({ cat, amt: st.expenses.filter(e => e.cat === cat).reduce((a, e) => a + e.amt, 0) }));
+  const mismatch = months.reduce((a, x) => a + x.ch.filter(c => c.check === "ไม่ตรง").length, 0);
+  const noDoc = st.expenses.filter(e => !e.doc).reduce((a, e) => a + e.amt, 0);
+  const active = months.filter(x => x.sales > 0).length;
+  const avg = active ? total.sales / active : 0;
+  const year = avg * 12, vatPct = year / VAT_LIMIT;
+  const vat = total.sales === 0 ? { cls: "", text: "ยังไม่ได้กรอกยอดขาย" }
+    : vatPct > 1 ? { cls: "over", text: "ถ้าขายเท่านี้ทั้งปีจะเกินเกณฑ์ VAT" }
+    : vatPct >= 0.7 ? { cls: "warn", text: "ใกล้เกณฑ์ VAT ควรดูยอดสะสมทุกเดือน" }
+    : { cls: "", text: "ยังห่างจากเกณฑ์ VAT" };
+  return { months, total, byChannel, byCat, mismatch, noDoc, avg, year, vatPct, vat };
+}
+function demoState() {
+  const st = blankState();
+  st.started = true; st.shop = "ร้านตัวอย่าง"; st.startMonth = 1; st.yearBE = 2570;
+  const monthly = [120, 130, 150], share = [0.45, 0.30, 0.10, 0.15, 0, 0];
+  const rates = [[0.12, 0.03, 0.04], [0.10, 0.03, 0.06], [0.12, 0.03, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  monthly.forEach((k, m) => {
+    const s = k * 1000; let plat = 0;
+    share.forEach((p, i) => {
+      if (!p) return;
+      const sv = Math.round(s * p), parts = rates[i].map(r => Math.round(s * p * r));
+      plat += parts.reduce((a, b) => a + b, 0);
+      const x = st.sales[m][i]; x.s = sv; x.f = parts[0] || ""; x.sh = parts[1] || ""; x.ad = parts[2] || "";
+      if (i < 3 && m < 2) x.pay = sv - parts.reduce((a, b) => a + b, 0) - (m === 1 && i === 1 ? 450 : 0);
+    });
+    const pack = Math.round(s * 0.015);
+    [["ซื้อสินค้าเข้าร้าน", CATS[0], Math.round(s * 0.9) - plat - pack - 3000, true], ["กล่อง เทป บับเบิล", CATS[1], pack, true],
+     ["ค่าจ้างแพ็กของ", CATS[2], 3000, true], ["ค่าเดินทางไปรับของ", CATS[4], 1000, false]]
+      .forEach(([name, cat, amt, doc]) => st.expenses.push({ id: st.nextId++, m, name, cat, amt, doc }));
+  });
+  return st;
+}
+
+/* ---------- แสดงผล ---------- */
+let state = load();
+let view = "sales", month = 0;
+const root = document.getElementById("root");
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const pct = n => (n * 100).toFixed(1) + "%";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const monthOptions = sel => MONTHS.map((m, i) => `<option value="${i + 1}"${i + 1 === sel ? " selected" : ""}>${m}</option>`).join("");
+
+function render() {
+  if (!state.started) { renderWelcome(); return; }
+  const c = computeAll(state);
+  root.innerHTML = `
+  <div class="app">
+    <header class="top">
+      <div class="shop"><span>${esc(state.shop || "ร้านของฉัน")}</span><span>รุ่นทดลอง 3 เดือน</span></div>
+      <div class="months" role="group" aria-label="เลือกเดือน">
+        ${c.months.map((x, m) => `<button type="button" data-month="${m}" aria-pressed="${m === month}">${esc(x.label)}</button>`).join("")}
+      </div>
+    </header>
+    <main id="view">${view === "sales" ? viewSales(c) : view === "exp" ? viewExp(c) : view === "sum" ? viewSum(c) : viewSet()}</main>
+  </div>
+  <div class="profitbar" aria-live="polite"><div class="in" id="pbar">${profitBar(c)}</div></div>
+  <nav class="tabs" aria-label="ขั้นตอน"><div class="in">
+    ${[["sales", "1", "ยอดขาย"], ["exp", "2", "รายจ่าย"], ["sum", "3", "กำไร"], ["set", "⚙", "ตั้งค่า"]]
+      .map(([v, n, t]) => `<button type="button" data-view="${v}" ${v === view ? 'aria-current="page"' : ""}><span class="n">${n}</span>${t}</button>`).join("")}
+  </div></nav>`;
+}
+function profitBar(c) {
+  const x = c.months[month];
+  return `<span>กำไร ${esc(x.label)}</span><b class="num ${x.profit < 0 ? "neg" : ""}">${fmt(x.profit)} บาท</b>`;
+}
+
+function viewSales(c) {
+  const x = c.months[month];
+  const cards = state.channels.map((ch, i) => {
+    if (!ch.on) return "";
+    const v = state.sales[month][i], r = x.ch[i];
+    const f = (k, lab) => `<label class="f">${lab}<input class="cellin" type="number" inputmode="decimal" min="0" step="any" data-sale="${i}:${k}" value="${v[k]}" placeholder="0"></label>`;
+    return `<section class="card" data-ch="${i}">
+      <h3>${esc(ch.name)}</h3>
+      ${f("s", "ยอดขายเต็ม ทั้งเดือน")}
+      <div class="row3">${f("f", "ค่าธรรมเนียม")}${f("sh", "ค่าส่งที่ถูกหัก")}${f("ad", "ค่าโฆษณา")}</div>
+      <div class="out"><span>ควรได้รับเงิน</span><b class="num" data-exp="${i}">${r.has ? fmt(r.expected) : "-"}</b></div>
+      <details ${v.pay !== "" ? "open" : ""}><summary class="linkbtn">เช็กเงินที่โอนเข้าจริง (ไม่กรอกก็ได้)</summary>
+        <label class="f" style="margin-top:8px">เงินโอนเข้าจริง<input class="cellin" type="number" inputmode="decimal" min="0" step="any" data-sale="${i}:pay" value="${v.pay}" placeholder="0"></label>
+        <p data-chk="${i}">${checkBadge(r)}</p>
+      </details>
+    </section>`;
+  }).join("");
+  return `<h2>ขั้นที่ 1 กรอกยอดขาย ${esc(x.label)}</h2>
+    <p class="hint">ดูตัวเลขจากรายงานการเงินรายเดือนของแต่ละแพลตฟอร์ม ช่องไหนไม่มีให้เว้นว่าง ยอดขายเต็มคือยอดที่ลูกค้าจ่าย ก่อนถูกหักค่าธรรมเนียม</p>
+    ${cards}
+    <button type="button" class="btn block" data-view="exp">ไปขั้นที่ 2 กรอกรายจ่าย</button>
+    <p class="muted" style="margin-top:12px">เพิ่มหรือเปลี่ยนชื่อช่องทางขายได้ที่ ตั้งค่า</p>`;
+}
+function checkBadge(r) {
+  if (!r.has || r.check === "") return `<span class="badge na">ยังไม่ได้เช็ก</span>`;
+  return r.check === "ตรง" ? `<span class="badge ok">ตรง</span>` : `<span class="badge no">ไม่ตรง</span> <span class="muted">ต่างกัน ${fmt(Math.abs(r.diff))} บาท</span>`;
+}
+
+function viewExp(c) {
+  const x = c.months[month];
+  const items = state.expenses.filter(e => e.m === month);
+  return `<h2>ขั้นที่ 2 รายจ่ายอื่น ${esc(x.label)}</h2>
+    <p class="hint">รายจ่ายที่แพลตฟอร์มไม่ได้หักให้ เช่น ค่าสินค้าที่ซื้อมาขาย ค่ากล่อง ค่าจ้าง จะจดทีละรายการ หรือรวมเป็นยอดทั้งเดือนก็ได้</p>
+    <form class="card" id="expform" autocomplete="off">
+      <h3>เพิ่มรายจ่าย</h3>
+      <div class="formgrid">
+        <label class="f wide">รายการ<input class="cellin text" name="name" maxlength="60" placeholder="เช่น ซื้อสินค้าเข้าร้าน" required></label>
+        <label class="f">หมวด<select class="cellin" name="cat">${CATS.map(k => `<option>${esc(k)}</option>`).join("")}</select></label>
+        <label class="f">จำนวนเงิน<input class="cellin" name="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="0" required></label>
+        <label class="check wide"><input type="checkbox" name="doc" checked> มีใบเสร็จหรือเอกสาร</label>
+      </div>
+      <button class="btn block" style="margin-top:12px">เพิ่มรายจ่าย</button>
+    </form>
+    <section class="card">
+      <h3>รายจ่ายของ ${esc(x.label)}</h3>
+      ${items.length ? `<ul class="list">${items.map(e => `<li>
+          <div class="t"><b>${esc(e.name)}</b><span class="muted">${esc(e.cat)}${e.doc ? "" : " · ไม่มีใบเสร็จ"}</span></div>
+          <span class="a">${fmt(e.amt)}</span>
+          <button type="button" class="del" data-del="${e.id}" aria-label="ลบ ${esc(e.name)}">ลบ</button></li>`).join("")}</ul>
+        <div class="out"><span>รวมรายจ่ายอื่น</span><b class="num">${fmt(x.other)}</b></div>`
+        : `<p class="muted">ยังไม่มีรายจ่ายของเดือนนี้ เพิ่มจากช่องด้านบน</p>`}
+    </section>
+    <button type="button" class="btn block" data-view="sum">ไปขั้นที่ 3 ดูกำไร</button>`;
+}
+
+function viewSum(c) {
+  const row = (lab, k, strong) => `<tr class="${strong ? "strong" : ""}"><td>${lab}</td>${c.months.map(x => `<td class="${x[k] < 0 ? "neg" : ""}">${fmt(x[k])}</td>`).join("")}<td class="${c.total[k] < 0 ? "neg" : ""}">${fmt(c.total[k])}</td></tr>`;
+  const max = Math.max(1, ...c.months.map(x => Math.max(x.sales, Math.abs(x.profit))));
+  const chans = c.byChannel.filter(x => x.on || x.sales > 0);
+  const cats = c.byCat.filter(x => x.amt > 0);
+  return `<h2>ขั้นที่ 3 กำไร 3 เดือน</h2>
+    <p class="hint">หน้านี้ไม่ต้องกรอกอะไร ตัวเลขมาจากขั้นที่ 1 และ 2</p>
+    <section class="card">
+      <div class="tblwrap"><table class="sum">
+        <tr><th>รายการ</th>${c.months.map(x => `<th>${esc(x.label.split(" ")[0])}</th>`).join("")}<th>รวม</th></tr>
+        ${row("ยอดขาย", "sales")}${row("แพลตฟอร์มหัก", "plat")}${row("รายจ่ายอื่น", "other")}${row("กำไร", "profit", true)}
+        <tr><td>กำไร %</td>${c.months.map(x => `<td>${pct(x.margin)}</td>`).join("")}<td>${pct(c.total.margin)}</td></tr>
+      </table></div>
+      <div class="bars" role="img" aria-label="กราฟยอดขายและกำไรของสามเดือน">
+        ${c.months.map(x => `<div class="col"><div class="pair"><div class="b" style="height:${Math.max(1, x.sales / max * 100)}%"></div><div class="b p ${x.profit < 0 ? "loss" : ""}" style="height:${Math.max(1, Math.abs(x.profit) / max * 100)}%"></div></div><span class="lab">${esc(x.label.split(" ")[0])}</span></div>`).join("")}
+      </div>
+      <div class="legend"><span><i style="background:var(--teal)"></i>ยอดขาย</span><span><i style="background:#E08E0B"></i>กำไร</span></div>
+    </section>
+    <section class="card"><h3>ยอดขายแยกช่องทาง</h3>
+      ${chans.map(x => `<div class="kv"><span>${esc(x.name)}</span><b>${fmt(x.sales)}</b></div>`).join("")}</section>
+    <section class="card"><h3>รายจ่ายอื่นแยกหมวด</h3>
+      ${cats.length ? cats.map(x => `<div class="kv"><span>${esc(x.cat)}</span><b>${fmt(x.amt)}</b></div>`).join("") : `<p class="muted">ยังไม่มีรายจ่ายอื่น</p>`}</section>
+    <section class="card"><h3>สิ่งที่ควรดู</h3>
+      <div class="kv"><span>เดือน/ช่องทางที่เงินโอนเข้าไม่ตรง</span><b>${c.mismatch}</b></div>
+      <div class="kv"><span>รายจ่ายอื่นที่ไม่มีใบเสร็จ</span><b>${fmt(c.noDoc)} บาท</b></div></section>
+    <section class="card"><h3>ถ้าขายได้เท่านี้ทั้งปี</h3>
+      <div class="kv"><span>ยอดขายเฉลี่ยต่อเดือน</span><b>${fmt(c.avg)}</b></div>
+      <div class="kv"><span>ยอดขายทั้งปีโดยประมาณ</span><b>${fmt(c.year)}</b></div>
+      <div class="kv"><span>คิดเป็นของเกณฑ์จด VAT 1.8 ล้านบาท</span><b>${pct(c.vatPct)}</b></div>
+      <div class="status ${c.vat.cls}">${esc(c.vat.text)}</div></section>
+    <section class="card stack"><h3>อยากรู้ว่าทั้งปีต้องเสียภาษีเท่าไร</h3>
+      <p>ชุดเต็ม ${SHOP.fullPrice} บาท จ่ายครั้งเดียว ใช้ได้ทั้งปี เทียบภาษีหักเหมา 60% กับหักตามจริง และประมาณการ ภ.ง.ด.94 กับ ภ.ง.ด.90</p>
+      <a class="btn block" href="${SHOP.lineUrl}" rel="noopener">ถามหรือสั่งซื้อทาง LINE</a>
+      <a class="btn ghost block" href="${SHOP.site}" rel="noopener">ลองคิดภาษีทั้งปีฟรี</a></section>`;
+}
+
+function viewSet() {
+  return `<h2>ตั้งค่า</h2>
+    <section class="card"><h3>ร้านและช่วงเวลา</h3>
+      <div class="formgrid">
+        <label class="f wide">ชื่อร้าน<input class="cellin text" data-set="shop" maxlength="40" value="${esc(state.shop)}"></label>
+        <label class="f">เริ่มจดเดือน<select class="cellin" data-set="startMonth">${monthOptions(state.startMonth)}</select></label>
+        <label class="f">ปี พ.ศ.<input class="cellin" data-set="yearBE" type="number" inputmode="numeric" min="2560" max="2600" value="${state.yearBE}"></label>
+      </div>
+      <p class="muted">รุ่นทดลองใช้ได้ 3 เดือนติดกัน นับจากเดือนที่เริ่ม</p></section>
+    <section class="card"><h3>ช่องทางขาย</h3>
+      <p class="muted">ติ๊กช่องทางที่คุณขาย และแก้ชื่อได้</p>
+      ${state.channels.map((c, i) => `<div class="check"><input type="checkbox" data-chon="${i}" ${c.on ? "checked" : ""} aria-label="ใช้ช่องทาง ${esc(c.name)}">
+        <input class="cellin text" data-chname="${i}" maxlength="30" value="${esc(c.name)}" aria-label="ชื่อช่องทางที่ ${i + 1}"></div>`).join("")}</section>
+    <section class="card stack"><h3>สำรองข้อมูล</h3>
+      <p class="muted">ข้อมูลเก็บในเครื่องนี้เท่านั้น ร้านมองไม่เห็น ถ้าเปลี่ยนมือถือหรือล้างข้อมูลเบราว์เซอร์ ข้อมูลจะหาย ควรสำรองไว้เป็นระยะ</p>
+      <button type="button" class="btn ghost block" id="backup">บันทึกไฟล์สำรอง</button>
+      <label class="btn ghost block" for="restore">กู้คืนจากไฟล์สำรอง</label>
+      <input type="file" id="restore" accept="application/json,.json" hidden>
+      <p class="muted" id="bkmsg" role="status"></p></section>
+    <section class="card stack"><h3>ช่วยเหลือ</h3>
+      <a class="btn ghost block" href="${SHOP.lineUrl}" rel="noopener">ถามร้านทาง LINE</a>
+      <p class="muted">เพิ่มแอปไว้ที่หน้าจอหลัก: เปิดเมนูของเบราว์เซอร์ แล้วเลือก เพิ่มไปยังหน้าจอหลัก</p>
+      <p class="muted">แอปนี้เป็นเครื่องมือช่วยสรุปตัวเลขเพื่อวางแผน ไม่ใช่คำแนะนำทางภาษีหรือบัญชีเฉพาะบุคคล</p></section>
+    <section class="card stack"><h3>เริ่มใหม่</h3>
+      <button type="button" class="btn danger block" id="reset">ลบข้อมูลทั้งหมดในเครื่องนี้</button></section>`;
+}
+
+function renderWelcome() {
+  root.innerHTML = `<div class="welcome">
+    <h1>รู้กำไรจริงของร้านออนไลน์ ใน 3 ขั้น</h1>
+    <p>กรอกยอดขายกับรายจ่ายของแต่ละเดือน แอปบอกให้ว่าเหลือกำไรเท่าไร ใช้ฟรี 3 เดือน ไม่ต้องสมัครสมาชิก ข้อมูลเก็บในเครื่องของคุณเอง</p>
+    <form class="card" id="startform" autocomplete="off">
+      <h3>เริ่มจากตรงนี้</h3>
+      <div class="formgrid">
+        <label class="f wide">ชื่อร้าน<input class="cellin text" name="shop" maxlength="40" placeholder="ชื่อร้านของคุณ"></label>
+        <label class="f">เริ่มจดเดือน<select class="cellin" name="startMonth">${monthOptions(state.startMonth)}</select></label>
+        <label class="f">ปี พ.ศ.<input class="cellin" name="yearBE" type="number" inputmode="numeric" min="2560" max="2600" value="${state.yearBE}" required></label>
+      </div>
+      <button class="btn block" style="margin-top:14px">เริ่มใช้</button>
+    </form>
+    <button type="button" class="btn ghost block" id="demo">ดูตัวอย่างที่กรอกแล้ว</button>
+    <div class="note">ขั้นที่ 1 กรอกยอดขาย ขั้นที่ 2 กรอกรายจ่าย ขั้นที่ 3 ดูกำไร</div>
+    <p class="muted" style="margin-top:16px">จัดทำโดยร้าน ${esc(SHOP.name)}</p>
+  </div>`;
+}
+
+/* ---------- การทำงาน ---------- */
+function refreshLive() {
+  const c = computeAll(state);
+  const pb = document.getElementById("pbar"); if (pb) pb.innerHTML = profitBar(c);
+  if (view === "sales") c.months[month].ch.forEach(r => {
+    const e = document.querySelector(`[data-exp="${r.i}"]`); if (e) e.textContent = r.has ? fmt(r.expected) : "-";
+    const k = document.querySelector(`[data-chk="${r.i}"]`); if (k) k.innerHTML = checkBadge(r);
+  });
+}
+root.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.sale) {
+    const [i, k] = t.dataset.sale.split(":");
+    state.sales[month][Number(i)][k] = clean(t.value);
+    save(); refreshLive();
+  } else if (t.dataset.set === "shop") { state.shop = t.value.slice(0, 40); save(); }
+  else if (t.dataset.chname) { state.channels[Number(t.dataset.chname)].name = t.value.slice(0, 30) || DEFAULT_CHANNELS[Number(t.dataset.chname)].name; save(); }
+});
+root.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.set === "startMonth") { state.startMonth = Number(t.value); save(); render(); }
+  else if (t.dataset.set === "yearBE") { const y = parseInt(t.value, 10); if (y >= 2560 && y <= 2600) { state.yearBE = y; save(); render(); } }
+  else if (t.dataset.set === "shop") { render(); }
+  else if (t.dataset.chon) { state.channels[Number(t.dataset.chon)].on = t.checked; save(); }
+  else if (t.id === "restore" && t.files && t.files[0]) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try { const d = normalize(JSON.parse(String(fr.result))); d.started = true; state = d; save(); view = "sum"; render(); }
+      catch (err) { const m = document.getElementById("bkmsg"); if (m) m.textContent = "ไฟล์นี้ใช้กู้คืนไม่ได้ ให้เลือกไฟล์สำรองที่บันทึกจากแอปนี้"; }
+    };
+    fr.readAsText(t.files[0]);
+  }
+});
+root.addEventListener("click", e => {
+  const b = e.target.closest("button, a"); if (!b) return;
+  if (b.dataset.view) { view = b.dataset.view; render(); window.scrollTo(0, 0); }
+  else if (b.dataset.month) { month = Number(b.dataset.month); render(); }
+  else if (b.dataset.del) { state.expenses = state.expenses.filter(x => x.id !== Number(b.dataset.del)); save(); render(); }
+  else if (b.id === "demo") { state = demoState(); save(); view = "sum"; month = 0; render(); window.scrollTo(0, 0); }
+  else if (b.id === "backup") {
+    const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "kamraichad-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    const m = document.getElementById("bkmsg"); if (m) m.textContent = "บันทึกไฟล์สำรองแล้ว เก็บไฟล์นี้ไว้ในที่ปลอดภัย";
+  }
+  else if (b.id === "reset") {
+    if (confirm("ลบข้อมูลทั้งหมดในเครื่องนี้ใช่ไหม ลบแล้วกู้คืนไม่ได้ ถ้ายังไม่ได้สำรองข้อมูล")) { localStorage.removeItem(KEY); state = blankState(); view = "sales"; month = 0; render(); }
+  }
+});
+root.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, d = new FormData(f);
+  if (f.id === "startform") {
+    state.shop = String(d.get("shop") || "").slice(0, 40); state.startMonth = Number(d.get("startMonth"));
+    state.yearBE = parseInt(d.get("yearBE"), 10) || state.yearBE; state.started = true; save(); view = "sales"; month = 0; render();
+  } else if (f.id === "expform") {
+    const amt = Number(d.get("amt"));
+    if (!(amt >= 0) || !String(d.get("name")).trim()) return;
+    state.expenses.push({ id: state.nextId++, m: month, name: String(d.get("name")).trim().slice(0, 60), cat: String(d.get("cat")), amt, doc: d.get("doc") === "on" });
+    save(); render();
+    const first = document.querySelector('#expform [name="name"]'); if (first) first.focus();
+  }
+});
+render();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

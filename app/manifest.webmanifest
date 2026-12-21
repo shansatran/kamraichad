@@ -1,0 +1,15 @@
+{
+  "name": "กำไรชัด บัญชีร้านออนไลน์",
+  "short_name": "กำไรชัด",
+  "description": "จดยอดขายและรายจ่ายร้านออนไลน์ รู้กำไรจริงรายเดือน",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBFCFA",
+  "theme_color": "#1F4E5F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
